@@ -1,0 +1,1258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#163f35">
+<meta name="description" content="Average pressure-chamber stem water potential readings, compare with published weather baselines, and check crop-specific irrigation guidance. English and Spanish; bar and MPa.">
+<title>TreeVineCue Irrigation Calculator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23163f35'/%3E%3Cpath d='M18 43C13 19 29 12 48 15c1 22-9 34-24 29M20 48l22-25' fill='none' stroke='%23cce8ab' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--forest:#163f35;--deep:#102e28;--green:#26644e;--lime:#d2edb4;--mint:#edf5ee;--ink:#1c302c;--muted:#596c65;--line:#dbe5df;--paper:#fff;--page:#f2f6f4;--amber:#8a5915;--red:#aa4031;--shadow:0 8px 28px #163f3508;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--page);font-size:16px;line-height:1.55;color-scheme:light}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button,select{cursor:pointer}button{touch-action:manipulation}a{color:var(--green);text-underline-offset:3px}a:hover{color:var(--deep)}button:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #76a65a;outline-offset:3px}input:focus,select:focus,textarea:focus{border-color:#719b81;box-shadow:0 0 0 3px #26644e10}h1,h2,h3,p{margin:0}h2{font-size:1.2rem;letter-spacing:-.025em}h3{font-size:1.05rem}.wrap{width:min(1240px,calc(100% - 64px));margin:auto}.skip{position:absolute;top:-80px;left:12px;background:white;padding:12px;z-index:20}.skip:focus{top:8px}.topbar{height:90px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--forest);font-weight:750;letter-spacing:-.025em}.brandmark{width:40px;height:44px;border-radius:12px;background:var(--forest);display:grid;place-items:center}.brandmark svg{width:27px;height:27px;color:var(--lime)}.brand small{display:block;font-size:.73rem;letter-spacing:.16em;color:var(--muted);font-weight:650;line-height:1.6}.topbar nav{display:flex;gap:25px;align-items:center;margin-left:auto}.topbar nav a{text-decoration:none;font-size:.9rem;color:var(--muted)}.topbar nav a:hover{color:var(--forest)}.toolbtn{display:inline-flex;gap:8px;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:9px;color:var(--forest);font-size:.9rem;font-weight:650}.toolbtn svg,.icon{width:18px;height:18px;flex-shrink:0}.hero{background:var(--forest);color:white;position:relative;overflow:hidden;border-radius:20px;padding:40px 44px 36px;display:flex;justify-content:space-between;min-height:270px;gap:30px}.hero:after{content:"";position:absolute;width:550px;height:550px;border:1px solid #ffffff0c;border-radius:50%;right:-120px;top:-190px;box-shadow:0 0 0 60px #ffffff03,0 0 0 120px #ffffff03;pointer-events:none}.eyebrow{font-size:.73rem;letter-spacing:.17em;font-weight:700;text-transform:uppercase;color:var(--lime);margin-bottom:13px}.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2rem,3.4vw,3.25rem);line-height:1.12;letter-spacing:-.035em;max-width:730px}.hero h1 span{color:var(--lime)}.hero p{font-size:1rem;color:#e3ede6;max-width:690px;margin-top:17px;line-height:1.6}.hero-art{width:220px;min-width:160px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}.hero-art svg{width:100%;max-height:205px}.hero-footer{display:flex;align-items:center;gap:8px;margin-top:22px;color:#d0e0d5;font-size:.82rem}.hero-footer span{width:4px;height:4px;background:#a0c285;border-radius:50%;margin:0 5px}.mainhead{margin:30px 0 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}.mainhead p{font-size:.9rem;color:var(--muted);margin-top:3px}.unitsbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.unitsbar>span{font-size:.82rem;color:var(--muted)}.segmented{display:flex;padding:3px;background:#e5ede7;border-radius:9px;gap:2px}.segmented button{padding:6px 12px;border:0;border-radius:7px;color:var(--muted);background:transparent;font-size:.86rem;font-weight:600}.segmented button[aria-pressed=true]{background:white;color:var(--forest);box-shadow:0 1px 4px #163f3510}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);gap:24px;align-items:start}.left{display:grid;gap:20px}.card{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px}.cardhead{display:flex;gap:12px;align-items:center;margin-bottom:22px}.cardicon{height:36px;width:36px;display:grid;place-items:center;border-radius:10px;background:var(--mint);color:var(--green);flex-shrink:0}.cardhead p{font-size:.86rem;color:var(--muted);margin-top:2px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{min-width:0}.span2{grid-column:1/-1}label,.label{display:block;font-weight:650;font-size:.88rem;margin-bottom:7px;color:#344d43}input,select,textarea{width:100%;border:1px solid #cbd8ce;background:#fff;border-radius:9px;padding:11px 12px;color:var(--ink);min-height:46px;transition:border-color .15s}input::placeholder,textarea::placeholder{color:#7d8d83}select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23475f50' stroke-width='1.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:34px}.inputunit{position:relative}.inputunit input{padding-right:48px}.inputunit span{position:absolute;right:13px;top:11px;font-size:.9rem;color:var(--muted);pointer-events:none}.help{font-size:.82rem;color:var(--muted);margin-top:7px;line-height:1.55}.divider{height:1px;background:var(--line);margin:23px 0}.notice{border-radius:10px;background:#f5f8f5;padding:12px 14px;font-size:.85rem;line-height:1.6;color:#435d4e;margin-top:14px}.notice strong{color:var(--forest)}.notice.warn{background:#fff6e7;color:#785321;border:1px solid #efd9b2}.notice a{font-weight:650}.sourcecaption{font-size:.82rem;color:var(--muted);margin-top:9px}.check{display:flex;gap:10px;font-weight:450;align-items:flex-start;font-size:.85rem;line-height:1.6;margin:14px 0 0}.check input{width:17px;min-height:17px;height:17px;margin:4px 0 0;flex-shrink:0;accent-color:var(--green)}.readinghead{display:flex;align-items:center;justify-content:space-between;gap:10px}.readinghead .cardhead{margin-bottom:0}.unitselect{width:87px;min-height:38px;padding:6px 24px 6px 10px;font-size:.86rem;background-position:right 9px center}.readingnote{margin:18px 0 14px;font-size:.85rem;color:var(--muted)}.readinglabels,.readingrow{display:grid;grid-template-columns:34px minmax(80px,1fr) minmax(100px,1fr) 34px;gap:10px;align-items:center}.readinglabels{font-size:.76rem;color:var(--muted);margin-bottom:8px}.readingrow{margin-bottom:9px}.readingrow .index{font-size:.8rem;color:var(--muted);text-align:center}.readingrow input{min-height:40px;padding:8px 10px;font-size:.9rem}.remove{border:0;background:none;color:#7d8c80;border-radius:7px;display:grid;place-items:center;width:32px;height:36px}.remove:hover{background:#fcedea;color:var(--red)}.readingrow input.invalid{border:2px solid var(--red);background:#fff7f5}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:white;color:var(--forest);padding:10px 15px;border-radius:9px;font-size:.88rem;font-weight:650;text-decoration:none}.btn:hover{background:#edf4ee}.btn.primary{background:var(--forest);color:white;border-color:var(--forest)}.btn.primary:hover{background:var(--deep)}.btn.small{padding:7px 11px;font-size:.82rem}.linkbtn{border:0;padding:0;background:none;text-decoration:underline;text-underline-offset:3px;color:var(--green);font-size:.84rem;cursor:pointer}.actionfoot{display:flex;gap:18px;align-items:center;justify-content:space-between;margin-top:15px}.batchbox{margin-top:18px}.batchbox summary{font-size:.85rem;color:var(--green);cursor:pointer;font-weight:600}.batchbox textarea{margin-top:10px;min-height:100px;font-size:.9rem;resize:vertical}.samplecount{display:inline-block;border-radius:20px;padding:3px 9px;background:#edf4ef;color:#4b6d58;font-size:.75rem;font-weight:650;white-space:nowrap}.sticky{position:sticky;top:20px}.resultcard{padding:0;overflow:hidden;border-color:#c7d8cb}.resulttop{background:#f8faf8;border-bottom:1px solid var(--line);padding:19px 25px;display:flex;align-items:center;justify-content:space-between}.resulttop h2{font-size:1rem}.resultinner{padding:24px}.resulttag{font-size:.74rem;font-weight:700;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}.resultmain{display:flex;align-items:baseline;gap:9px;margin:4px 0}.bigvalue{font-size:3.35rem;letter-spacing:-.06em;line-height:1.25;color:var(--forest);font-weight:650;font-variant-numeric:tabular-nums}.bigunit{font-size:1.05rem;color:var(--muted)}.valueconversion{font-size:.84rem;color:var(--muted);min-height:21px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 17px}.metric{border-left:2px solid #c5d8c6;padding-left:12px}.metric:nth-child(2){border-color:#d2ae75}.metric span{font-size:.82rem;color:var(--muted)}.metric strong{display:block;font-size:1.25rem;letter-spacing:-.03em;font-weight:650;font-variant-numeric:tabular-nums;margin:3px 0}.metric small{font-size:.76rem;color:var(--muted);display:block}.delta{background:var(--mint);color:#2d5941;border-radius:9px;padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.86rem}.delta strong{font-variant-numeric:tabular-nums;font-size:1rem}.plot{margin:20px 0 10px}.plot svg{width:100%;height:auto;display:block}.plotcaption{display:flex;justify-content:space-between;font-size:.76rem;color:var(--muted)}.legend{display:flex;gap:15px;flex-wrap:wrap;margin-top:7px;font-size:.76rem;color:var(--muted)}.legend span{display:flex;align-items:center;gap:5px}.legend i{height:7px;width:7px;border-radius:50%;background:var(--forest);display:inline-block}.legend .base i{background:#82a772}.legend .target i{background:#b78540}.resultstatus{margin-top:22px;border-radius:11px;padding:17px;background:#f2f5f3;border:1px solid var(--line)}.resultstatus h3{font-size:1.15rem;line-height:1.35;margin:4px 0 8px;letter-spacing:-.025em}.resultstatus p{font-size:.87rem;line-height:1.65}.resultstatus .statuslabel{font-size:.73rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:7px}.resultstatus[data-state=irrigate]{background:#fff1e5;border-color:#eed2ae;color:#74451b}.resultstatus[data-state=wait]{background:#eaf3e9;border-color:#cbdfc7;color:#285239}.resultstatus[data-state=review]{background:#fff7e8;border-color:#ead9b7;color:#795823}.resultstatus[data-state=empty]{color:var(--muted)}.guide{background:var(--forest);color:#edf5e9;padding:17px 24px;font-size:.84rem;line-height:1.65}.guide strong{color:var(--lime)}.resulttools{display:flex;gap:10px;margin-top:15px}.resulttools .btn{flex:1}.statsline{font-size:.8rem;color:var(--muted);margin-top:13px;line-height:1.7}.validation{border:1px solid #e6b7aa;color:#973c2d;padding:12px 14px;background:#fff4f0;border-radius:10px;margin:13px 0;font-size:.85rem}.qualitynote{color:#7a5728;background:#fff8ee;border-radius:8px;padding:10px 12px;margin-top:12px;font-size:.82rem}.methodsection{margin-top:32px}.sectionbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 0 16px}.sectionbar p{font-size:.87rem;color:var(--muted)}.methodgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.methodcard{padding:23px;border:1px solid var(--line);border-radius:13px;background:white}.methodcard h3{margin:11px 0 8px}.methodcard p{font-size:.88rem;color:var(--muted)}.methodcard svg{height:25px;width:25px;color:var(--green)}.evidence{margin:32px 0;border:1px solid var(--line);border-radius:15px;background:white;overflow:hidden}.evidence>summary{display:flex;align-items:center;justify-content:space-between;list-style:none;padding:22px 25px;cursor:pointer;font-size:1.08rem;font-weight:650}.evidence>summary::-webkit-details-marker{display:none}.evidence>summary:after{content:'+';font-size:1.5rem;color:var(--green);font-weight:400}.evidence[open]>summary:after{content:'−'}.evidencebody{padding:0 25px 25px}.evidencebody p{font-size:.88rem;color:var(--muted);margin-bottom:13px}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.85rem}th,td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:.76rem;color:var(--muted);font-weight:650}td code{white-space:nowrap;font-size:.82rem}.tag{display:inline-block;font-size:.71rem;border-radius:5px;padding:2px 6px;background:#fff1d5;color:#785623;margin-left:3px}.refgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:23px}.refitem{border:1px solid var(--line);border-radius:10px;padding:15px}.refitem a{font-size:.88rem;font-weight:650}.refitem p{font-size:.8rem;margin:6px 0 0}.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#f2f6f3;padding:14px 16px;border-radius:10px;margin:16px 0;font-size:.84rem;overflow:auto}.firstnote{background:#fff8ed;border:1px solid #ecdaba;border-radius:10px;padding:17px;margin-top:20px}.firstnote h3{font-size:.96rem;color:#735122;margin-bottom:7px}.firstnote p{font-size:.85rem;margin:0;color:#775c36}.footer{border-top:1px solid var(--line);padding:24px 0 36px;display:flex;justify-content:space-between;gap:20px;align-items:start;font-size:.8rem;color:var(--muted)}.footer p{max-width:760px}.footer strong{color:var(--forest)}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:30;background:var(--deep);color:white;border-radius:10px;box-shadow:0 8px 24px #0002;padding:12px 20px;max-width:calc(100% - 32px);font-size:.88rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}.printmeta{display:none}
+@media(max-width:1000px){.wrap{width:calc(100% - 40px)}.hero{padding:32px}.hero-art{width:160px;min-width:120px}.layout{grid-template-columns:minmax(0,1.1fr) minmax(340px,1fr);gap:18px}.card{padding:21px}.fields{gap:14px}.topbar nav{gap:16px}.hero h1{font-size:2.65rem}.methodgrid{gap:14px}.cardhead p{font-size:.8rem}}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.sticky{position:static}.hero-art{display:none}.topbar nav{display:none}.mainhead{align-items:start}.hero h1{font-size:2.65rem}.hero p{font-size:.95rem}.methodgrid{grid-template-columns:1fr}.methodcard{display:grid;grid-template-columns:28px 1fr;gap:0 13px}.methodcard h3{margin:0 0 7px}.methodcard p{grid-column:2}.refgrid{grid-template-columns:1fr}.footer{display:block}.footer>span{display:block;margin-top:12px}}
+@media(max-width:480px){.wrap{width:calc(100% - 28px)}.topbar{height:76px;gap:8px}.brand{font-size:.95rem;gap:9px}.brand small{font-size:.62rem;letter-spacing:.11em}.brandmark{width:34px;height:38px}.toolbtn{font-size:.8rem;padding:8px 10px;gap:6px}.hero{padding:27px 24px;min-height:unset;border-radius:15px}.hero h1{font-size:2.2rem}.hero p{font-size:.9rem}.hero-footer{font-size:.73rem;gap:4px;flex-wrap:wrap}.mainhead{display:block;margin:25px 0 15px}.unitsbar{margin-top:13px}.card{padding:20px 17px}.cardhead{gap:10px}.fields{gap:14px 12px}.readinglabels,.readingrow{grid-template-columns:20px minmax(70px,1fr) minmax(90px,1fr) 28px;gap:6px}.readingrow input{font-size:.85rem;padding:8px}.remove{width:27px}.bigvalue{font-size:3.1rem}.resultinner{padding:21px}.resulttop{padding:17px 21px}.guide{padding:17px 21px}.evidence>summary{padding:19px}.evidencebody{padding:0 18px 20px}.readinghead{gap:6px}.readinghead h2{font-size:1.08rem}.samplecount{font-size:.7rem}.cardicon{height:32px;width:32px}.actionfoot{gap:9px}.actionfoot .linkbtn{font-size:.78rem}.notice{padding:11px 12px}.resulttools .btn{padding:10px;font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{body{background:white;font-size:11pt}.wrap{width:100%;max-width:none}.topbar,.hero-art,.unitsbar,.actions,.actionfoot,.batchbox,.resulttools,.remove,.toolbtn,nav,.toast,.skip{display:none!important}.hero{background:white;color:#163f35;padding:0;border:0;min-height:unset}.hero h1{font-size:24pt}.hero p,.hero-footer{color:#345}.hero h1 span{color:#163f35}.hero p{margin-top:8px}.hero-footer{margin:10px 0}.hero:after{display:none}.mainhead{margin-top:15px}.layout{grid-template-columns:1fr;gap:12px}.left{gap:12px}.card{box-shadow:none;break-inside:avoid;padding:15px}.sticky{position:static}.resultcard{break-inside:avoid}.resultstatus{break-inside:avoid}.methodsection,.evidence,.footer{display:none}.guide{background:#edf5ee;color:#163f35}.guide strong{color:#163f35}.printmeta{display:block;font-size:9pt;color:#456;margin:10px 0}.readingrow{break-inside:avoid}.cardhead{margin-bottom:12px}.divider{margin:12px 0}.check{margin-top:8px}input,select{padding:4px 8px;min-height:30px}.readingrow input{min-height:27px;padding:2px 6px}.fields{gap:8px}.resultinner{padding:15px}.plot svg{max-height:140px}.resultmain{margin:0}.bigvalue{font-size:30pt}.resulttop{padding:12px 15px}.metrics{margin:12px 0}.plot{margin:12px 0}.resultstatus{margin-top:12px;padding:12px}}
+
+/* Compact field interface and crop-specific stress bar. */
+.hero{padding:30px 38px;min-height:218px;align-items:center}.hero-art{width:155px;min-width:120px}.hero-art svg{height:155px}.hero h1{font-size:clamp(2.1rem,3.6vw,3.1rem)}.hero p{font-size:.96rem;margin-top:13px}.mainhead{margin:24px 0 15px}.mainhead h2{font-size:1.1rem}.card{padding:23px}.cardhead{margin-bottom:18px}.fields{gap:16px;align-items:end}.cardhead h2{font-size:1.1rem}.cardicon{background:#eaf2e8}.compact-details{margin-top:10px;font-size:.84rem;color:var(--muted)}.compact-details>summary{color:var(--green);font-weight:550;cursor:pointer;padding:3px 0}.compact-details[open]>summary{margin-bottom:9px}.compact-details .notice{margin-top:10px}.inputunit .inline-unit{position:absolute;right:1px;top:1px;width:65px;min-height:44px;padding:8px 24px 8px 7px;background-color:#f4f7f3;border:0;border-left:1px solid var(--line);border-radius:0 8px 8px 0;background-position:right 8px center;font-size:.87rem;color:var(--forest)}.inputunit:has(.inline-unit) input{padding-right:72px}.readingnote{font-size:.82rem;margin:14px 0}.actions .btn{padding:9px 13px}.check{font-size:.82rem;margin-top:15px}.divider{margin:19px 0}.resultcard{border:1px solid #bed0c2;box-shadow:0 14px 38px #163f350b}.resulttop{background:var(--forest);color:white;border-bottom:0;padding:20px 24px}.resulttop h2{font-size:1.13rem;font-weight:600}.resulttop .resulttag{color:#d2edb4;font-size:.7rem;background:#ffffff12;padding:4px 8px;border-radius:20px;letter-spacing:.08em}.resultinner{padding:25px}.average-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.average-top>.resulttag{font-size:.7rem;letter-spacing:.09em}.stress-badge{font-size:.85rem;font-weight:650;line-height:1.3;border-radius:20px;padding:6px 11px;max-width:200px;color:var(--forest);background:color-mix(in srgb,var(--stress-color,#899f90) 19%,white);border:1px solid color-mix(in srgb,var(--stress-color,#899f90) 35%,white);text-align:right}.stress-badge[data-level=pending]{font-size:.75rem;color:#718476;background:#f5f7f3;border-color:#e5ece4}.bigvalue{font-size:3.85rem;line-height:1.25;letter-spacing:-.065em}.resultmain{margin:5px 0 1px}.valueconversion{font-size:.8rem}.metrics{gap:13px;margin:21px 0 15px}.metric{background:#f3f7f3;border:1px solid #e4ece3;border-radius:11px;padding:13px 14px}.metric:nth-child(2){background:#fcf8ef;border-color:#efe4cf}.metric strong{font-size:1.23rem;margin:4px 0 2px}.metric span{font-size:.8rem}.metric small{font-size:.71rem}.delta{padding:10px 13px;background:#edf4ed;font-size:.82rem}.delta strong{font-size:1rem}.stress-panel{margin:24px 0 12px}.stress-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}.stress-heading h3{font-size:.94rem;font-weight:650}.stress-heading .help{margin:0;font-size:.73rem;color:#7a8a7d}.stress-gauge{position:relative;width:100%;margin-top:8px}.stress-bands{display:flex;height:22px;border-radius:8px;overflow:hidden;gap:3px;box-shadow:inset 0 0 0 1px #00000005}.stress-bands>span{flex:1;min-width:0}.stress-gauge.pending .stress-bands{opacity:.3;filter:saturate(.6)}.stress-marker{position:absolute;top:-13px;bottom:-6px;width:3px;background:#153f31;border-radius:2px;transform:translateX(-50%);box-shadow:0 0 0 2px white;z-index:2;transition:left .3s ease}.stress-marker span{position:absolute;width:11px;height:11px;top:-6px;left:-4px;background:#153f31;border:2px solid white;border-radius:50%;box-shadow:0 1px 4px #0002}.trigger-marker{position:absolute;top:0;bottom:-5px;width:0;border-left:2px dashed #5c4521;z-index:1}.stress-ends{display:flex;justify-content:space-between;gap:16px;font-size:.76rem;color:#708273;margin-top:10px}.gauge-hint{font-size:.75rem;color:#738477;line-height:1.55;margin-top:9px}.resultstatus{border:0;margin-top:20px;padding:17px 18px;position:relative}.resultstatus[data-state=wait]{background:#eaf3e9;box-shadow:inset 4px 0 #73a77b}.resultstatus[data-state=irrigate]{background:#fff1dd;box-shadow:inset 4px 0 #d6a04d}.resultstatus[data-state=review]{background:#fff7e8;box-shadow:inset 4px 0 #d9ba76}.resultstatus[data-state=empty]{background:#f2f5f2}.resultstatus h3{font-size:1.2rem;font-weight:650;margin:4px 0 6px;letter-spacing:-.03em}.resultstatus p{font-size:.85rem;line-height:1.55}.resultstatus .statuslabel{font-size:.65rem;letter-spacing:.12em}.key-alert{font-size:.77rem;color:#806535;padding:10px 0 0}.result-details{border-top:1px solid var(--line);padding-top:10px;margin-top:15px}.qualitynote{font-size:.79rem;line-height:1.6;padding:10px 11px;margin-top:9px}.guide{padding:16px 24px;background:#f0f5ec;border-top:1px solid #dbe6d6;color:#526c50;font-size:.81rem}.guide strong{color:#264e34}.resulttools .btn{padding:10px 12px;font-size:.84rem}.sticky>.help{display:none}.methodsection{margin-top:27px;margin-bottom:14px}.evidence{margin:14px 0}.evidence>summary{padding:18px 23px;font-size:1rem}.footer{font-size:.76rem;padding:20px 0 30px;margin-top:25px}.footer br+span{max-width:650px;display:inline-block}.statsline{font-size:.78rem}.firstnote{margin-top:14px}.notice.warn{font-size:.81rem}.samplecount{padding:2px 8px;font-size:.72rem}.readinglabels{font-size:.74rem}
+@media(max-width:1000px){.hero{padding:28px 30px;min-height:200px}.resultinner{padding:22px}.average-top{align-items:start}.stress-badge{max-width:170px}.average-top>.resulttag{max-width:160px}.metrics{gap:10px}.metric{padding:11px}.metric strong{font-size:1.13rem}.card{padding:20px}}
+@media(max-width:780px){.hero-art{display:none}.sticky{position:static}.average-top>.resulttag{max-width:none}.stress-badge{max-width:230px}.resultinner{padding:24px}.hero h1{font-size:2.6rem}.card{padding:22px}.layout{gap:20px}}
+@media(max-width:480px){.hero{padding:24px;min-height:unset}.hero h1{font-size:2.15rem}.hero p{font-size:.88rem;max-width:280px}.card{padding:20px 16px}.mainhead{margin:21px 0 13px}.fields{gap:14px 10px}.average-top{gap:8px;align-items:center}.average-top>.resulttag{font-size:.65rem;max-width:140px}.stress-badge{font-size:.8rem;padding:6px 9px;max-width:165px}.resultinner{padding:22px 19px}.resulttop{padding:19px}.resulttop h2{font-size:1.1rem}.bigvalue{font-size:3.6rem}.metric{padding:12px 10px}.metric strong{font-size:1.13rem}.metric small{font-size:.7rem}.metric span{font-size:.77rem}.stress-heading .help{font-size:.69rem}.stress-ends{font-size:.72rem}.resultstatus h3{font-size:1.15rem}.guide{padding:15px 19px}.resulttop .resulttag{font-size:.65rem}.resultstatus{padding:15px}.stress-bands{gap:2px}.resulttools .btn{font-size:.82rem}.evidence>summary{font-size:.94rem;padding:18px}.readinghead h2{font-size:1.03rem}}
+@media print{.hero{padding:0;min-height:unset}.hero h1{font-size:23pt}.resulttop{background:white;color:#163f35;border-bottom:1px solid #dbe5df}.resulttop .resulttag{color:#163f35}.stress-bands{-webkit-print-color-adjust:exact;print-color-adjust:exact}.resultinner{padding:15px}.bigvalue{font-size:30pt}.stress-panel{margin:16px 0}.result-details{display:block}.guide{background:white;color:#163f35}.stress-marker{box-shadow:none}.key-alert{color:#555}}
+
+.stress-legend{display:grid;gap:3px;margin-top:10px;font-size:.75rem;line-height:1.3;color:#7d8a7d;text-align:center}.stress-legend span{min-width:0;overflow-wrap:normal}.stress-legend .selected{font-weight:750;color:#244e35}.gauge-hint{margin-top:12px}
+.card.resultcard{padding:0}
+
+.hero .season-note{font-size:.84rem;line-height:1.65;max-width:720px;color:#d1dfcf;margin-top:13px}.hero .season-note a{color:#d2edb4;font-size:.81rem;font-weight:650;white-space:nowrap}.hero-art{align-self:center}@media(max-width:480px){.hero .season-note{font-size:.8rem;max-width:none}}
+
+.hero .crop-note{font-size:.8rem;color:#c9dac8;margin-top:10px;line-height:1.6}.hero-art{width:145px;min-width:110px}@media(max-width:780px){.hero .crop-note{max-width:none}}
+
+.refitem>span{font-size:.88rem;font-weight:650;color:#28573f}.stage-field,.target-field{min-width:0}.stage-field select,.target-field select{font-size:.87rem}@media(max-width:600px){.stage-field,.target-field{grid-column:1/-1}.stage-field select,.target-field select{font-size:.92rem}}
+.stress-legend.dense{grid-template-columns:1fr auto 1fr!important}.stress-legend.dense>span{display:none}.stress-legend.dense>span:first-child{display:block;grid-column:1;grid-row:1;text-align:left}.stress-legend.dense>span:last-child{display:block;grid-column:3;grid-row:1;text-align:right}.stress-legend.dense>.selected:not(:first-child):not(:last-child){display:block;grid-column:2;grid-row:1}
+
+.stage-summary{color:#416b50;line-height:1.6;margin-top:0}.resultcard[data-crop=pistachio] .metric strong{font-size:1.05rem;line-height:1.45}
+
+.startup-notice{margin:0 0 20px}.startup-notice p+p{margin-top:7px}.contact-card{display:flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid #d6e2d5;background:#f2f7ef;border-radius:15px;padding:25px;margin-top:25px}.contact-card h2{font-size:1.15rem;color:var(--forest);margin-bottom:10px}.contact-card p{font-size:.88rem;color:var(--muted);line-height:1.65}.contact-card .contact-name{font-size:1rem;font-weight:650;color:var(--forest)}.contact-card .contact-counties{font-size:.82rem}.contact-links{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:11px;font-size:.88rem}.contact-card .btn{flex-shrink:0;white-space:nowrap}.contact-card .btn svg{width:19px;height:19px}@media(max-width:640px){.contact-card{flex-direction:column;align-items:stretch;padding:21px}.contact-links{flex-direction:column;align-items:start;gap:8px}.contact-card .btn{align-self:start}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator" data-i18n="skip">Skip to calculator</a>
+<header class="wrap topbar">
+  <a class="brand" href="#" aria-label="TreeVineCue Irrigation Calculator">
+    <span class="brandmark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 22C4 10 12 4 26 6c0 12-5 20-16 17M8 27l14-16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+    <span><span data-i18n="brand">TreeVineCue</span><small data-i18n="region">NORTHERN SAN JOAQUIN VALLEY</small></span>
+  </a>
+  <nav aria-label="Main"><a href="#calculator" data-i18n="navCalculator">Calculator</a><a href="#method" data-i18n="navMethod">Field method</a><a href="#evidence" id="sourcesNav" data-i18n="navSources">Sources</a></nav>
+  <button id="language" class="toolbtn" type="button" lang="es" aria-label="Cambiar a español"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c6 5 6 13 0 18-6-5-6-13 0-18Z"/></svg><span>Español</span></button>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div><h1 id="title"><span data-i18n="title1">TreeVineCue</span><br><span style="color:inherit" data-i18n="title2">Irrigation Calculator</span></h1><p data-i18n="intro">Stem water potential readings from your pressure bomb.</p></div>
+    <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 220 210" fill="none"><circle cx="110" cy="107" r="77" stroke="#94b58d" stroke-opacity=".35"/><circle cx="110" cy="107" r="60" stroke="#94b58d" stroke-opacity=".2" stroke-dasharray="2 6"/><path d="M110 169V80m0 35C82 115 70 98 72 73c24 0 38 13 38 42Zm0 18c28 0 40-17 38-42-24 0-38 13-38 42Z" stroke="#d2edb4" stroke-width="2" stroke-linecap="round"/><path d="m78 81 32 34m31-15-31 33" stroke="#94b58d" stroke-width="1.5"/><circle cx="160" cy="51" r="29" fill="#163f35" stroke="#9abb92" stroke-width="1.5"/><path d="M140 56a21 21 0 0 1 40 0" stroke="#d2edb4" stroke-width="2"/><path d="m160 51 13-13M160 24v5m-21 10 4 3m38-3-4 3" stroke="#d2edb4" stroke-width="1.5"/><circle cx="160" cy="51" r="3" fill="#d2edb4"/><path d="M88 174h44M99 181h22" stroke="#94b58d" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+  </section>
+  <div class="mainhead" id="calculator"><div><h2 data-i18n="workspace">Your field session</h2></div></div>
+  <div id="startupNotice" class="notice warn startup-notice" role="status"><p>If controls do not respond, download this HTML file and open it in Chrome, Edge, Safari, or Firefox. Calculations require JavaScript.</p><p lang="es">Si los controles no responden, descargue este archivo HTML y ábralo en su navegador. Los cálculos requieren JavaScript.</p></div>
+  <div class="layout">
+    <div class="left">
+      <section class="card" aria-labelledby="contextHeading">
+        <div class="cardhead"><div class="cardicon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20V7m0 7C6 14 4 10 5 5c5 0 7 3 7 9Zm0 3c6 0 8-4 7-9-5 0-7 3-7 9Z"/></svg></div><div><h2 id="contextHeading" data-i18n="contextHeading">Crop & conditions</h2></div></div>
+        <div class="fields">
+          <div class="field"><label for="crop" data-i18n="cropLabel">Crop</label><select id="crop"><option value="almond">Almond</option><option value="walnut">Walnut</option><option value="olive">Olive</option><option value="grape">Grapevine</option><option value="pistachio">Pistachio</option></select></div>
+          <div class="field"><label for="block" data-i18n="blockLabel">Block name (optional)</label><input id="block" type="text" maxlength="100" data-placeholder="blockPlaceholder" placeholder="e.g. North block" autocomplete="off"></div>
+          <div class="field stage-field"><label for="growthStage" data-i18n="stageLabel">Growth stage</label><select id="growthStage"><option value="almond-growth">Shoot growth &amp; nut sizing</option><option value="almond-hull">Hull split</option><option value="almond-post">Postharvest</option></select></div><div class="field target-field"><label for="profile" data-i18n="profileLabel">Irrigation target</label><select id="profile"><option value="published">Published · 2.0–4.0 bar below baseline</option><option value="custom">Enter a local target</option></select></div><p id="stageSummary" class="help span2 stage-summary" hidden></p><div class="span2"><details class="compact-details" id="profileDetails"><summary data-i18n="targetDetails">Target details</summary><div id="profileNote" class="help"></div><div id="profileSource" class="sourcecaption"></div><div id="proxyNote" class="notice warn" hidden></div></details></div>
+          <div id="customControls" class="span2" hidden><div class="fields"><div class="field"><label for="customKind" data-i18n="customType">Local target type</label><select id="customKind"><option value="relative" data-i18n="relativeTarget">Departure below baseline</option><option value="absolute" data-i18n="absoluteTarget">Absolute SWP</option></select></div><div class="field"><label for="customValue" id="customLabel">Target (bar)</label><input id="customValue" type="number" inputmode="decimal" step="any" placeholder="" aria-describedby="customHelp"></div></div><p id="customHelp" class="help" data-i18n="customHelp">Use a target agreed with your local adviser. This value is user-selected, not a calculator-validated crop trigger.</p></div>
+        </div>
+        <label id="scopeControl" class="check" hidden><input id="scopeConfirmed" type="checkbox"><span data-i18n="scopeLabel">This published study’s cultivar, crop stage, and production goal are appropriate for my block, as confirmed with my adviser.</span></label>
+        <div class="divider"></div>
+        <div class="fields"><div class="field"><label for="temperature" id="temperatureLabel">Air temperature (°F)</label><div class="inputunit"><input id="temperature" type="number" inputmode="decimal" step="any" placeholder="85" aria-describedby="weatherHelp"><label for="temperatureUnit" class="sr-only" data-i18n="temperatureUnits">Temperature units</label><select id="temperatureUnit" class="inline-unit"><option value="F">°F</option><option value="C">°C</option></select></div></div><div class="field"><label for="humidity" data-i18n="humidityLabel">Relative humidity (%)</label><div class="inputunit"><input id="humidity" type="number" inputmode="decimal" step="any" min="0" max="100" placeholder="35" aria-describedby="weatherHelp"><span>%</span></div></div></div>
+        <p id="weatherHelp" class="help" data-i18n="weatherHelp">Use weather measured when you sample.</p>
+        <div id="firstNote" class="notice warn" hidden></div>
+      </section>
+      <section class="card" aria-labelledby="readingsHeading">
+        <div class="readinghead"><div class="cardhead"><div class="cardicon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19V9m7 10V4m7 15v-7" stroke-linecap="round"/></svg></div><div><h2 id="readingsHeading" data-i18n="readingsHeading">Pressure chamber readings</h2><p><span id="entryCount" class="samplecount">0 readings</span></p></div></div><div><label for="pressureUnit" class="sr-only" data-i18n="pressureUnits">Pressure units</label><select id="pressureUnit" class="unitselect"><option value="bar">bar</option><option value="MPa">MPa</option></select></div></div>
+        <p class="readingnote" data-i18n="readingNote">Enter positive gauge pressure or negative SWP. Both are converted to negative water potential. Use one representative reading per tree or vine.</p>
+        <div class="readinglabels" aria-hidden="true"><span>#</span><span data-i18n="treeLabel">Tree / vine ID</span><span id="readingUnitLabel">Reading (bar)</span><span></span></div>
+        <div id="readingRows"></div>
+        <div class="actions"><button type="button" id="addReading" class="btn"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="addReading">Add reading</span></button><button type="button" id="addFive" class="btn" data-i18n="addFive">Add 5 rows</button></div>
+        <details class="batchbox"><summary data-i18n="pasteTitle">Paste several readings</summary><label class="sr-only" for="batch" data-i18n="pasteTitle">Paste several readings</label><textarea id="batch" rows="3" data-placeholder="batchPlaceholder" placeholder="9.8, 10.2, 10.8, 9.9, 10.3" aria-describedby="batchHelp"></textarea><p id="batchHelp" class="help" data-i18n="batchHelp">Separate numbers with spaces, commas, semicolons, or new lines. Use a decimal point (10.5). All values use the current pressure unit.</p><button class="btn small" type="button" id="importBatch" data-i18n="importBatch">Append readings</button><div id="batchError" class="validation" hidden></div></details>
+
+        <details class="compact-details"><summary data-i18n="samplingTips">Sampling tips</summary><p id="protocolHelp" class="help"></p></details>
+        <div class="actionfoot"><button type="button" id="demo" class="linkbtn" data-i18n="demo">Load an almond example</button><button type="button" id="clear" class="linkbtn" data-i18n="clear">Clear session</button></div>
+      </section>
+    </div>
+    <aside class="sticky" aria-labelledby="resultHeading">
+      <section class="card resultcard">
+        <div class="resulttop"><h2 id="resultHeading" data-i18n="resultHeading">Live results</h2><span class="resulttag" id="resultType" data-i18n="live">LIVE RESULT</span></div>
+        <div class="resultinner">
+          <div class="average-top"><p class="resulttag" data-i18n="averageLabel">AVERAGE SWP</p><span id="stressBadge" class="stress-badge" data-level="pending">—</span></div><div class="resultmain"><span id="meanValue" class="bigvalue">—</span><span id="meanUnit" class="bigunit">bar</span></div><p id="meanConversion" class="valueconversion" data-i18n="meanEmpty">Your readings are averaged here.</p>
+          <div class="metrics"><div class="metric"><span id="baselineLabel" data-i18n="baselineLabel">Weather baseline</span><strong id="baselineValue">—</strong><small id="baselineCaption" data-i18n="wetSoil">Expected with wet soil</small></div><div class="metric"><span id="targetLabel" data-i18n="triggerLabel">Irrigation trigger</span><strong id="targetValue">—</strong><small id="targetCaption" data-i18n="selectGoal">From the selected goal</small></div></div>
+          <div id="deltaPanel" class="delta"><span id="deltaLabel" data-i18n="deltaLabel">Departure below baseline</span><strong id="deltaValue">—</strong></div>
+
+          <div id="validation" class="validation" role="alert" hidden></div>
+          <div id="status" class="resultstatus" data-state="empty" role="status" aria-live="polite"><div class="statuslabel" id="statusLabel" data-i18n="startLabel">READY WHEN YOU ARE</div><h3 id="statusTitle" data-i18n="startTitle">Start with your field readings</h3><p id="statusText" data-i18n="startText">Choose your crop and goal, add the weather conditions, then enter your pressure chamber readings.</p></div>
+          <div id="keyAlert" class="key-alert" role="status" hidden></div><details class="compact-details result-details" id="resultDetails"><summary data-i18n="readingDetails">Reading details</summary><div id="qualityNotes"></div><p id="stats" class="statsline"></p></details>
+        </div>
+        <div class="guide"><strong data-i18n="guideTitle">Use this tool as a guide only.</strong> <span data-i18n="guideText">Confirm tree or vine water stress with soil moisture and evapotranspiration (ET) information before making irrigation decisions.</span></div>
+      </section>
+      <div class="resulttools"><button type="button" id="export" class="btn" disabled><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg><span data-i18n="export">Export session CSV</span></button><button type="button" id="print" class="btn"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7Z"/></svg><span data-i18n="print">Print / PDF</span></button></div>
+      <p class="help" data-i18n="localOnly">Calculations stay in your browser. No account or API key needed.</p>
+    </aside>
+  </div>
+  <details class="evidence methodsection" id="method"><summary id="methodHeading" data-i18n="methodHeading">Field method</summary><div class="evidencebody"><p data-i18n="method1"></p><p data-i18n="method2"></p><p data-i18n="method3"></p></div></details>
+  <details id="evidence" class="evidence"><summary data-i18n="evidenceTitle">Baselines, triggers & published sources</summary><div class="evidencebody"><p data-i18n="evidenceIntro">A published baseline and an irrigation trigger are different things. Some working triggers below are chosen within published guidance ranges; study-specific thresholds require a matching crop stage and production goal.</p><div class="tablewrap"><table><thead><tr><th data-i18n="cropLabel">Crop</th><th data-i18n="equationHeading">Baseline SWP (MPa), VPD in kPa</th><th data-i18n="evidenceHeading">Evidence & use</th></tr></thead><tbody id="baselineTable"></tbody></table></div><div class="formula">eₛ = 0.6108 × exp[17.27 T / (T + 237.3)] kPa<br>VPD = eₛ × (1 − RH / 100)<br>ΔSWP = SWP<sub>baseline</sub> − SWP<sub>mean</sub><br>1 MPa = 10 bar</div><p data-i18n="equationNote">T is air temperature in °C. A positive ΔSWP means the average is more negative (drier) than baseline. Negative ΔSWP is retained and means the average is above baseline. The arithmetic mean includes every nonblank, valid reading; no outliers are removed.</p><div class="firstnote"><h3 data-i18n="firstTitle">First irrigation: there is no universal 1-bar rule</h3><p data-i18n="firstSummary">Older almond guidance discussed 1 bar (0.1 MPa) below baseline. More recent UC extension guidance cautions against using SWP alone to start almond irrigation. For walnut, published guidance supports about 2–3 bars below baseline. A first-irrigation trigger of 1 bar is not established here for olive, grapevine, peach, apricot, or cherry.</p></div><div id="referenceList" class="refgrid"></div><p class="help" style="margin-top:20px" data-i18n="sourcesDate">Sources checked December 5, 2026. This is an independent educational calculator; the cited organizations have not endorsed this implementation.</p></div></details>
+  <div id="printMeta" class="printmeta"></div>
+  <section class="contact-card" aria-labelledby="contactHeading">
+    <div><h2 id="contactHeading" data-i18n="contactHeading">Questions about irrigation?</h2><p class="contact-name">Dr. Abdelmoneim (Moneim) Mohamed</p><p data-i18n="contactRole">Irrigation and Soils Advisor · UC Cooperative Extension</p><p class="contact-counties">Stanislaus · San Joaquin · Merced</p><div class="contact-links"><a href="mailto:amohamed@ucanr.edu">amohamed@ucanr.edu</a><a href="tel:+12095256812">(209) 525-6812</a><a href="https://ucanr.edu/people/abdelmoneim-z-mohamed" target="_blank" rel="noopener noreferrer" data-i18n="contactProfile">UCCE profile</a></div></div>
+    <a class="btn primary" href="mailto:amohamed@ucanr.edu?subject=TreeVineCue%20Irrigation%20Calculator%20question"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span data-i18n="askQuestion">Ask a question</span></a>
+  </section>
+  <footer class="footer"><p><strong data-i18n="footerTitle">TreeVineCue Irrigation Calculator</strong><br><span data-i18n="footerText">An educational guide for field interpretation. Confirm tree water stress with soil moisture and ET. </span></p><span data-i18n="version">Version 1.3 · December 2026</span></footer>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+<noscript><p style="padding:24px">This calculator needs JavaScript. / Esta calculadora necesita JavaScript.</p></noscript>
+<script>/* TreeVineCue Irrigation Calculator. Internal pressure: MPa. No network or DOM. */
+(function(root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.SWP = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function() {
+  'use strict';
+  const factors = Object.freeze({bar:10, MPa:1, psi:145.03773773020923});
+  const enabledCrops=Object.freeze(['almond','walnut','olive','grape','pistachio']);
+  const crops = Object.freeze({
+    almond: {a:-0.41, b:-0.12, proxy:false, source:'prunus', domain:'table'},
+    walnut: {a:-0.278, b:-0.064, proxy:false, source:'uctable', domain:'table'},
+    olive: {a:-0.34, b:-0.18, proxy:false, source:'olive', domain:'olive'},
+    grape: {a:-0.229, b:-0.068, proxy:false, source:'grape', domain:'grape'},
+    pistachio: {referenceRange:[-0.9,-1.1], proxy:false, source:'pistachio2022', domain:'reference'},
+    peach: {a:-0.41, b:-0.12, proxy:true, source:'prunus', domain:'table'},
+    apricot: {a:-0.41, b:-0.12, proxy:true, source:'prunus', domain:'table'},
+    cherry: {a:-0.41, b:-0.12, proxy:true, source:'prunus', domain:'table'}
+  });
+  // Defaults inside published ranges are calculator choices, identified in the UI.
+  const profiles = Object.freeze({
+    almond: [
+      {id:'almond-growth', kind:'relative', value:0.3, range:[0.2,0.4], source:'almond', label:'almondGrowth'},
+      {id:'almond-hull', kind:'relative', value:0.6, range:[0.4,0.8], source:'almond', label:'almondHull'},
+      {id:'almond-post', kind:'relative', value:0.3, range:[0.2,0.4], source:'almond', label:'almondPost'},
+      {id:'almond-first', kind:'reference', value:0.1, source:'firstnew', label:'almondFirst'},
+      {id:'custom', kind:'custom', source:'custom', label:'localTarget'}
+    ],
+    walnut: [
+      {id:'walnut-routine',kind:'relative',value:0.25,range:[0.2,0.3],source:'walnut',label:'walnutRoutine'},
+      {id:'walnut-first',kind:'relative',value:0.2,range:[0.2,0.3],source:'walnutfirst',label:'walnutFirst'},
+      {id:'custom',kind:'custom',source:'custom',label:'localTarget'}
+    ],
+    olive: [
+      {id:'olive-local',kind:'custom',source:'custom',label:'localTarget'},
+      {id:'olive-pit',kind:'absolute',value:-2,range:[-3,-2],source:'olive',study:true,label:'olivePit'},
+      {id:'olive-table',kind:'absolute',value:-1.5,source:'olive',study:true,label:'oliveFruit'},
+      {id:'olive-oil',kind:'absolute',value:-2,source:'olive',study:true,label:'oliveOil'}
+    ],
+    grape: [
+      {id:'grape-local',kind:'custom',source:'custom',label:'localTarget'},
+      {id:'grape-table',kind:'absolute',value:-0.8,source:'grapetable',study:true,label:'grapeTable'},
+      {id:'grape-oregon',kind:'absolute',value:-0.7,source:'grapefirst',study:true,label:'grapeOregon'}
+    ],
+    pistachio: [
+      {id:'pistachio-stage1',kind:'absoluteRange',range:[-0.9,-1.1],source:'pistachio2022',label:'pistachioStage1',etc:1},
+      {id:'pistachio-stage2',kind:'absoluteRange',range:[-1.5,-1.8],source:'pistachio2022',label:'pistachioStage2',etc:0.5},
+      {id:'pistachio-stage3',kind:'absoluteRange',range:[-0.9,-1.1],source:'pistachio2022',label:'pistachioStage3',etc:1},
+      {id:'pistachio-post',kind:'absoluteRange',range:[-1.5,-1.8],source:'pistachio2022',label:'pistachioPost',etc:0.25},
+      {id:'custom',kind:'custom',source:'custom',label:'localTarget'}
+    ],
+    peach: [
+      {id:'peach-local',kind:'custom',source:'custom',label:'localTarget'},
+      {id:'peach-oh',kind:'absolute',value:-1.12,source:'peach',study:true,label:'peachOH'}
+    ],
+    apricot: [
+      {id:'apricot-local',kind:'custom',source:'custom',label:'localTarget'},
+      {id:'apricot-rojo',kind:'absolute',value:-1.5,source:'apricot',study:true,label:'apricotRojo'}
+    ],
+    cherry: [
+      {id:'cherry-local',kind:'custom',source:'custom',label:'localTarget'},
+      {id:'cherry-prime',kind:'absolute',value:-1.3,source:'cherry',study:true,label:'cherryPrime'}
+    ]
+  });
+  const growthStages=Object.freeze({
+    almond:[
+      {id:'almond-growth',label:'stageAlmondGrowth',profileId:'almond-growth'},
+      {id:'almond-hull',label:'stageAlmondHull',profileId:'almond-hull'},
+      {id:'almond-post',label:'stagePostharvest',profileId:'almond-post'}
+    ],
+    walnut:[
+      {id:'walnut-growing',label:'stageWalnutGrowing',profileId:'walnut-routine'},
+      {id:'walnut-post',label:'stagePostharvest',profileId:'walnut-routine'}
+    ],
+    olive:[
+      {id:'olive-early',label:'stageOliveEarly',profileId:'olive-local'},
+      {id:'olive-pit',label:'stageOlivePit',profileId:'olive-pit'},
+      {id:'olive-fruit',label:'stageOliveFruit',profileId:'olive-table'},
+      {id:'olive-oil',label:'stageOliveOil',profileId:'olive-oil'}
+    ],
+    pistachio:[
+      {id:'pistachio-stage1',label:'stagePistachio1',profileId:'pistachio-stage1',summary:'pistachioSummary1'},
+      {id:'pistachio-stage2',label:'stagePistachio2',profileId:'pistachio-stage2',summary:'pistachioSummary2'},
+      {id:'pistachio-stage3',label:'stagePistachio3',profileId:'pistachio-stage3',summary:'pistachioSummary3'},
+      {id:'pistachio-post',label:'stagePistachioPost',profileId:'pistachio-post',summary:'pistachioSummaryPost'}
+    ],
+    grape:[
+      {id:'grape-early',label:'stageGrapeEarly',profileId:'grape-local'},
+      {id:'grape-berry',label:'stageGrapeBerry',profileId:'grape-local'},
+      {id:'grape-table-preharvest',label:'stageGrapeTable',profileId:'grape-table'},
+      {id:'grape-wine',label:'stageGrapeWine',profileId:'grape-local'},
+      {id:'grape-post',label:'stagePostharvest',profileId:'grape-local'}
+    ]
+  });
+  function stagesFor(cropId) {return enabledCrops.includes(cropId)?growthStages[cropId]:[];}
+  function stageFor(cropId,stageId) {
+    const stage=stagesFor(cropId).find(x=>x.id===stageId);
+    if(!stage)throw new RangeError('stage');
+    return stage;
+  }
+  function targetsFor(cropId,stageId) {
+    const stage=stageFor(cropId,stageId),p=profileFor(cropId,stage.profileId);
+    const customId=profiles[cropId].find(x=>x.kind==='custom').id;
+    return p.kind==='custom'?[{mode:'custom',profileId:customId}]:[{mode:'published',profileId:p.id},{mode:'custom',profileId:customId}];
+  }
+  function profileForStage(cropId,stageId,mode) {
+    const target=targetsFor(cropId,stageId).find(x=>x.mode===mode);
+    if(!target)throw new RangeError('targetMode');
+    return profileFor(cropId,target.profileId);
+  }
+  function toMPa(value, unit) {
+    if (!(unit in factors)) throw new RangeError('pressureUnit');
+    return value / factors[unit];
+  }
+  function fromMPa(value, unit) {
+    if (!(unit in factors)) throw new RangeError('pressureUnit');
+    return value * factors[unit];
+  }
+  function toC(value, unit) { return unit==='F' ? (value-32)*5/9 : value; }
+  function fromC(value, unit) { return unit==='F' ? value*9/5+32 : value; }
+  function vpd(tempC, rh) {
+    if (!Number.isFinite(tempC) || tempC<5 || tempC>50) throw new RangeError('temperature');
+    if (!Number.isFinite(rh) || rh<0 || rh>100) throw new RangeError('humidity');
+    return 0.6108*Math.exp(17.27*tempC/(tempC+237.3))*(1-rh/100);
+  }
+  function baseline(cropId, vapourDeficit) {
+    const crop=crops[cropId];
+    if (!crop || !Number.isFinite(vapourDeficit) || vapourDeficit<0) throw new RangeError('cropOrVPD');
+    if(crop.referenceRange)return null;
+    return crop.a+crop.b*vapourDeficit;
+  }
+  function inDomain(cropId, tempC, rh, vapourDeficit) {
+    const domain=crops[cropId].domain;
+    if(domain==='reference')return null;
+    if (domain==='olive') return vapourDeficit>=1.5 && vapourDeficit<=3.5;
+    if (domain==='grape') return vapourDeficit>=1.19 && vapourDeficit<=8.71;
+    const f=fromC(tempC,'F');
+    return f>=60-1e-9 && f<=120+1e-9 && rh>=10 && rh<=85;
+  }
+  function normalize(readings, unit) {
+    if (!Array.isArray(readings)) throw new TypeError('readings');
+    return readings.map(value=>{
+      if (typeof value!=='number' || !Number.isFinite(value)) throw new RangeError('reading');
+      const m=-Math.abs(toMPa(value,unit));
+      if (m>=0 || m < -10) throw new RangeError('reading');
+      return m;
+    });
+  }
+  function statistics(values) {
+    if (!values.length) return null;
+    const n=values.length, mean=values.reduce((a,b)=>a+b,0)/n;
+    return {n,mean,min:Math.min(...values),max:Math.max(...values),sd:n>1?Math.sqrt(values.reduce((a,b)=>a+(b-mean)**2,0)/(n-1)):null};
+  }
+  function parseBatch(raw) {
+    const text=raw.trim();
+    if (!text) return [];
+    const tokens=text.split(/[\s,;]+/);
+    const number=/^[+\-−]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+    if (tokens.some(x=>!number.test(x))) throw new RangeError('batch');
+    return tokens.map(x=>Number(x.replace('−','-')));
+  }
+  function profileFor(cropId, profileId) {
+    const profile=profiles[cropId]?.find(x=>x.id===profileId);
+    if (!profile) throw new RangeError('profile');
+    return profile;
+  }
+  function visibleProfiles(cropId) {
+    if(!enabledCrops.includes(cropId)) return [];
+    return profiles[cropId].filter(p=>!['almond-first','walnut-first','grape-oregon'].includes(p.id));
+  }
+  function evaluate(input) {
+    const {cropId,profileId,tempC,rh,readings,unit='bar',customKind='relative',customValue,scopeConfirmed=false}=input;
+    const crop=crops[cropId];
+    if (!crop) throw new RangeError('crop');
+    const profile=profileFor(cropId,profileId);
+    // Pistachio uses published absolute SWP checks, with a well-watered range
+    // for context. Do not invent a weather baseline or a midpoint trigger.
+    const rangeReference=Boolean(crop.referenceRange);
+    if(rangeReference && tempC!=null)vpd(tempC,50);
+    if(rangeReference && rh!=null)vpd(25,rh);
+    const vapourDeficit=rangeReference && (tempC==null || rh==null)?null:vpd(tempC,rh);
+    const base=rangeReference?null:baseline(cropId,vapourDeficit),domain=rangeReference?null:inDomain(cropId,tempC,rh,vapourDeficit);
+    const values=normalize(readings,unit), stats=statistics(values);
+    let kind=profile.kind, target=null;
+    if (kind==='custom') {
+      kind=customKind;
+      if (!['relative','absolute'].includes(kind)) throw new RangeError('customKind');
+      if(kind==='relative' && base===null)throw new RangeError('relativeBaseline');
+      if (customValue!==null && customValue!==undefined && customValue!=='') {
+        if (!Number.isFinite(customValue) || customValue===0) throw new RangeError('target');
+        const m=Math.abs(toMPa(customValue,unit));
+        if(m>10) throw new RangeError('target');
+        target=kind==='relative'?base-m:-m;
+      }
+    } else target=kind==='absoluteRange'?Math.min(...profile.range):kind==='absolute'?profile.value:base-profile.value;
+    const delta=stats && base!==null?base-stats.mean:null;
+    const compareRange=value=>value<Math.min(...profile.range)-1e-10?'drier':value>Math.max(...profile.range)+1e-10?'wetter':'within';
+    const rangeRelation=kind==='absoluteRange' && stats?compareRange(stats.mean):null;
+    const reached=stats && target!==null ? kind==='absoluteRange'?rangeRelation==='drier':stats.mean<=target+1e-10:null;
+    const individual=values.map(x=>({value:x,delta:base===null?null:base-x,reached:target===null?null:kind==='absoluteRange'?compareRange(x)==='drier':x<=target+1e-10}));
+    let status='empty';
+    if(stats) {
+      if(profile.kind==='reference') status='firstReview';
+      else if(kind==='absoluteRange')status='stage'+rangeRelation[0].toUpperCase()+rangeRelation.slice(1);
+      else if(target===null) status='needTarget';
+      else if(profile.study && !scopeConfirmed) status='scope';
+      else if(!domain && kind==='relative') status='extrapolated';
+      else status=reached?'irrigate':'wait';
+    }
+    return {cropId,profile,crop,kind,vpd:vapourDeficit,baseline:base,inDomain:domain,stats,target,delta,reached,individual,status,rangeRelation};
+  }
+  // Absolute SWP stress classes are descriptive; irrigation still uses the
+  // weather/stage-specific target above. Unverified crops use target comparison.
+  function stressScale(result) {
+    const sets={
+      almond:{source:'almond',ends:[.6,1,1.2,1.4,1.8,2.2,3,6,8],keys:['stressNone','stressMinimal','stressMild','stressMildModerate','stressModerateHigh','stressHigh','stressVeryHigh','stressSevere','stressExtreme'],colors:['#4a9a72','#7aaf78','#abc975','#d2ce68','#e5b75a','#db9552','#ce7050','#b64c46','#843f47']},
+      walnut:{source:'walnut',ends:[.4,.6,.8,1,1.2,1.4,1.8],keys:['stressNone','stressMinimal','stressMild','stressModerate','stressHigh','stressVeryHigh','stressSevere'],colors:['#4a9a72','#80b77b','#bdd268','#e8cf62','#e6a454','#d5774b','#b94c46']},
+      grape:{source:'grapetable',ends:[.6,.9,1.1,1.4,1.8],keys:['stressNone','stressMild','stressMildModerate','stressModerateSevere','stressSevere'],colors:['#4a9a72','#a5c877','#e8cf62','#e59b55','#b94c46']},
+      olive:{source:'olivestress',ends:[2,3.5,5],keys:['stressNone','stressModerate','stressHigh'],colors:['#65a77b','#e1bc62','#c76b51']}
+    };
+    const spec=sets[result.cropId];
+    if(spec){
+      const bands=spec.ends.map((end,i)=>({start:i?spec.ends[i-1]:0,end,key:spec.keys[i],color:spec.colors[i]}));
+      const locate=swp=>{const x=Math.abs(swp);let index=bands.findIndex(b=>x<b.end-1e-10);if(index<0)index=bands.length-1;const b=bands[index];return {index,position:Math.min(99,Math.max(1,100*(index+Math.min(1,Math.max(0,(x-b.start)/(b.end-b.start))))/bands.length))};};
+      const location=result.stats?locate(result.stats.mean):null;
+      return {mode:'stress',source:spec.source,bands,key:location?bands[location.index].key:'stressPending',position:location?.position??null,targetPosition:result.target!==null&&result.profile.kind!=='reference'?locate(result.target).position:null};
+    }
+    const bands=[{key:'belowTarget',color:'#75ab84'},{key:'nearTarget',color:'#dfc363'},{key:'beyondTarget',color:'#d47a54'}];
+    if(!result.stats||result.target===null)return {mode:'target',source:result.profile.source,bands,key:'stressSetTarget',position:null,targetPosition:null};
+    const gap=result.target-result.stats.mean;
+    const index=gap>=-1e-10?2:gap>=-.1?1:0;
+    return {mode:'target',source:result.profile.source,bands,key:bands[index].key,position:index===2?Math.min(98,76+gap*80):index===1?50:Math.max(2,24+gap*30),targetPosition:66.6667};
+  }
+  return Object.freeze({factors,crops,profiles,enabledCrops,visibleProfiles,growthStages,stagesFor,stageFor,targetsFor,profileForStage,toMPa,fromMPa,toC,fromC,vpd,baseline,inDomain,normalize,statistics,parseBatch,profileFor,evaluate,stressScale});
+});
+</script>
+<script>/* English and Spanish interface; author and publication references. */
+const I18N = {
+  "en": {
+    "skip": "Skip to calculator",
+    "brand": "TreeVineCue",
+    "contactHeading": "Questions about irrigation?",
+    "contactRole": "Irrigation and Soils Advisor · UC Cooperative Extension",
+    "contactProfile": "UCCE profile",
+    "askQuestion": "Ask a question",
+    "region": "NORTHERN SAN JOAQUIN VALLEY",
+    "navCalculator": "Calculator",
+    "navMethod": "Field method",
+    "navSources": "Sources",
+    "eyebrow": "LET THE PLANT INFORM THE PLAN",
+    "title1": "TreeVineCue",
+    "title2": "Irrigation Calculator",
+    "intro": "Stem water potential readings from your pressure bomb.",
+    "herotag1": "Published baselines",
+    "herotag2": "Multiple readings",
+    "herotag3": "English & Spanish",
+    "workspace": "Calculator",
+    "sessionSubtitle": "One crop, one block, one midday measurement window.",
+    "temperatureUnits": "Temperature",
+    "english": "English · °F",
+    "metric": "Metric · °C",
+    "contextHeading": "Field settings",
+    "contextSub": "Match the baseline to your field.",
+    "cropLabel": "Crop",
+    "blockLabel": "Block (optional)",
+    "blockPlaceholder": "e.g. North block",
+    "profileLabel": "Irrigation target",
+    "customType": "Local target type",
+    "relativeTarget": "Departure below baseline",
+    "absoluteTarget": "Absolute SWP",
+    "customHelp": "Use a target agreed with your local adviser. This value is user-selected, not a calculator-validated crop trigger.",
+    "scopeLabel": "This study fits my cultivar, stage, and goal.",
+    "humidityLabel": "Relative humidity (%)",
+    "weatherHelp": "Use weather measured when you sample.",
+    "readingsHeading": "Pressure bomb readings",
+    "pressureUnits": "Pressure units",
+    "readingNote": "One reading per tree. Enter positive pressure or negative SWP.",
+    "treeLabel": "Tree / vine ID",
+    "addReading": "Add reading",
+    "addFive": "+ 5 rows",
+    "pasteTitle": "Paste several readings",
+    "batchPlaceholder": "9.8, 10.2, 10.8, 9.9, 10.3",
+    "batchHelp": "Separate numbers with spaces, commas, semicolons, or new lines. Use a decimal point (10.5). All values use the current pressure unit.",
+    "importBatch": "Append readings",
+    "demo": "Try example",
+    "clear": "Clear",
+    "resultHeading": "Live results",
+    "live": "LIVE RESULT",
+    "example": "EXAMPLE DATA",
+    "averageLabel": "AVERAGE SWP",
+    "meanEmpty": "Add your pressure bomb readings.",
+    "baselineLabel": "Baseline",
+    "wetSoil": "Expected with wet soil",
+    "proxyBaseline": "Borrowed prune reference",
+    "triggerLabel": "Irrigation trigger",
+    "referenceLabel": "Historical reference",
+    "selectGoal": "From the selected goal",
+    "deltaLabel": "Below baseline",
+    "aboveLabel": "Above baseline",
+    "wetter": "Less negative · wetter",
+    "drier": "More negative · drier",
+    "baselineLegend": "Baseline",
+    "targetLegend": "Trigger",
+    "meanLegend": "Average & readings",
+    "startLabel": "ADD FIELD READINGS",
+    "startTitle": "Your result appears here",
+    "startText": "Enter the weather and SWP readings to begin.",
+    "guideTitle": "Guide only.",
+    "guideText": "Confirm tree water stress with soil moisture and ET before irrigating.",
+    "export": "Export CSV",
+    "print": "Print / PDF",
+    "localOnly": "Calculations stay in your browser. No account or API key needed.",
+    "methodHeading": "Field method",
+    "method1Title": "Measure consistently",
+    "method1": "Use healthy, shaded leaves near main branches. Measure near solar noon; keep the leaf bagged after cutting. Follow the crop-specific equilibration protocol.",
+    "method2Title": "Compare with context",
+    "method2": "The baseline adjusts for temperature and humidity. It is a wet-soil reference, not a water potential to maintain all season. Crop stage and production goals determine the trigger.",
+    "method3Title": "Confirm before irrigating",
+    "method3": "Check soil moisture, ET, irrigation performance, and trends over repeated visits. SWP alone does not determine irrigation depth or run time.",
+    "evidenceTitle": "Baselines, triggers & published sources",
+    "evidenceIntro": "A published baseline and an irrigation trigger are different things. Some working triggers below are chosen within published guidance ranges; study-specific thresholds require a matching crop stage and production goal.",
+    "equationHeading": "Baseline / reference (MPa); VPD in kPa",
+    "evidenceHeading": "Evidence & use",
+    "equationNote": "T is air temperature in °C. A positive ΔSWP means the average is more negative (drier) than baseline. Negative ΔSWP is retained and means the average is above baseline. The arithmetic mean includes every nonblank, valid reading; no outliers are removed.",
+    "firstTitle": "First irrigation: there is no universal 1-bar rule",
+    "firstSummary": "Older almond guidance discussed 1 bar (0.1 MPa) below baseline. More recent UC extension guidance cautions against using SWP alone to start almond irrigation. For walnut, published guidance supports about 2–3 bars below baseline. A first-irrigation trigger of 1 bar is not established here for olive, grapevine, peach, apricot, or cherry.",
+    "sourcesDate": "Sources checked December 5, 2026. This is an independent educational calculator; the cited organizations have not endorsed this implementation.",
+    "footerTitle": "TreeVineCue Irrigation Calculator",
+    "footerText": "An educational guide for field interpretation. Confirm tree water stress with soil moisture and ET. ",
+    "version": "Version 1.3 · December 2026",
+    "almond": "Almond",
+    "walnut": "Walnut",
+    "olive": "Olive",
+    "grape": "Grapevine",
+    "peach": "Peach",
+    "apricot": "Apricot",
+    "cherry": "Cherry",
+    "almondGrowth": "Growth & nut sizing · {value} below baseline",
+    "almondHull": "Hull split · {value} below baseline",
+    "almondPost": "Postharvest · {value} below baseline",
+    "almondFirst": "First irrigation · review soil moisture & ET",
+    "walnutRoutine": "Routine irrigation · {value} below baseline",
+    "walnutFirst": "First irrigation · {value} below baseline",
+    "localTarget": "Local adviser target · enter a value",
+    "olivePit": "Pit hardening · study limit {value}",
+    "oliveFruit": "Fruit expansion · study limit {value}",
+    "oliveOil": "Oil accumulation · study limit {value}",
+    "grapeTable": "Table grapes, preharvest · study limit {value}",
+    "grapeOregon": "Oregon Pinot noir, first irrigation · study {value}",
+    "peachOH": "O’Henry, fruit growth stage III · study {value}",
+    "apricotRojo": "Rojo Carlet, late postharvest RDI · study {value}",
+    "cherryPrime": "Prime Giant, postharvest RDI · study {value}",
+    "growthNote": "Published range: {range} below baseline. The working trigger uses the midpoint of this range.",
+    "walnutFirstNote": "Working trigger: the wetter edge of the published {range} below-baseline range. Check the trend on a repeat visit and confirm root-zone moisture and ET.",
+    "localNote": "No universal trigger is assigned to this crop or production goal. Select a matching published study profile or enter a locally appropriate target.",
+    "proxyText": "Borrowed baseline: peach, apricot, and cherry use the prune equation for comparison only. This is an extrapolation, not a separately validated baseline for this crop. Absolute study thresholds below are independent of this borrowed baseline.",
+    "studyNote": "Study-specific reference, not a universal crop trigger. Confirm that this cultivar, stage, and management goal apply before using the recommendation.",
+    "olivePitNote": "Mature olive pit hardening only. The calculator uses −2 MPa, the wetter edge of the reported −2 to −3 MPa deficit range. Not a young-tree or flowering target.",
+    "oliveFruitNote": "Fruit expansion in mature olives. −1.5 MPa is used as a working limit; fruit size and prior stress also matter.",
+    "oliveOilNote": "Mature oil olives during oil accumulation only. The working limit is −2 MPa; this is not a table-olive fruit-sizing target.",
+    "grapeTableNote": "A −0.8 MPa preharvest threshold was proposed for anisohydric table grapes in South Africa. Do not transfer it automatically to wine grapes.",
+    "grapeOregonNote": "Exploratory, one-season Oregon Pinot noir first-irrigation study: about −0.7 MPa favored yield. It is not a general wine-grape threshold or a 1-bar-below-baseline rule.",
+    "peachOHNote": "O’Henry peach, stage III only: a −1.12 MPa fruit dry-mass response boundary is used here as a working limit. It is not a universal irrigation cutoff for all peach cultivars.",
+    "apricotRojoNote": "Adult Rojo Carlet apricot in Murcia, Spain: the moderate late-postharvest RDI treatment used −1.5 MPa. Not for sensitive fruit growth or early postharvest.",
+    "cherryPrimeNote": "Prime Giant sweet cherry, postharvest RDI only: a −1.3 MPa threshold was proposed in the study. Not for preharvest fruit sizing or every cherry cultivar.",
+    "firstAlmond": "First-irrigation note: 1 bar below baseline is shown only as a historical reference. Newer UC extension guidance cautions against starting almond irrigation from SWP alone. Use root-zone soil moisture and an ET water budget.",
+    "firstWalnut": "First-irrigation note: published walnut guidance supports about 2–3 bars below baseline. The selected trigger is 2 bars (0.2 MPa), not a universal 1 bar. Confirm a repeatable trend.",
+    "firstOther": "First-irrigation note: no universal 1-bar-below-baseline trigger is assigned for this crop. Use soil moisture, ET, and local crop guidance to decide when the season begins.",
+    "protocolTree": "For almond and walnut, UC field guidance specifies at least 10 minutes of bagging before cutting; keep the sample bagged during measurement.",
+    "protocolOlive": "The olive baseline study bagged leaves or short shoots for more than 10 minutes, commonly 1–2 hours. Use a consistent, suitable olive protocol.",
+    "protocolGrape": "The table-grape threshold study bagged leaves for 1 hour. Use an established midday stem protocol; unbagged leaf or predawn readings are not interchangeable.",
+    "protocolStone": "Follow a crop-specific midday stem protocol. The apricot threshold study used 1.5 hours of bagging; do not mix unbagged leaf readings or predawn values with midday SWP.",
+    "source": "Source",
+    "sourceCustom": "User-selected local target",
+    "readingLabel": "Reading ({unit})",
+    "tempLabel": "Air temperature (°{unit})",
+    "customRelative": "Departure below baseline ({unit})",
+    "customAbsolute": "Absolute SWP magnitude ({unit})",
+    "entries": "{n} readings",
+    "entry": "1 reading",
+    "removeReading": "Remove reading {n}",
+    "treeAria": "Tree or vine ID, row {n}",
+    "readingAria": "Pressure reading {n} ({unit})",
+    "below": "below baseline",
+    "above": "above baseline",
+    "averageOf": "Average of {n} readings",
+    "range": "Range",
+    "sampleSD": "Sample SD",
+    "vpdLabel": "VPD",
+    "targetWorking": "Working trigger",
+    "targetAbsolute": "Absolute SWP limit",
+    "targetLocal": "User-selected target",
+    "targetHistorical": "Reference only; no start decision",
+    "irrigateLabel": "TRIGGER REACHED",
+    "irrigateTitle": "Consider irrigation",
+    "irrigateText": "The average has reached the selected trigger.",
+    "waitLabel": "TRIGGER NOT REACHED",
+    "waitTitle": "No irrigation indicated yet",
+    "waitText": "The average has not reached the selected trigger.",
+    "reviewLabel": "CHECK THE CONTEXT",
+    "firstReviewTitle": "Check soil moisture + ET",
+    "firstReviewText": "Do not start almond irrigation using SWP alone.",
+    "needTargetTitle": "Choose an irrigation target",
+    "needTargetText": "Enter a local target or select a matching study.",
+    "scopeTitle": "Confirm the study fits",
+    "scopeText": "Check the cultivar, growth stage, and production goal.",
+    "extrapolatedTitle": "Check weather conditions",
+    "extrapolatedText": "The baseline is outside its reference range.",
+    "errorTitle": "Check your entries",
+    "errorText": "Correct the highlighted or missing value.",
+    "weatherMissing": "Enter both air temperature and relative humidity.",
+    "temperatureError": "Air temperature must be between 41 and 122 °F (5 and 50 °C).",
+    "humidityError": "Relative humidity must be between 0 and 100%.",
+    "readingError": "Check every nonblank reading: use a finite, nonzero value within 100 bar (10 MPa).",
+    "targetError": "Enter a nonzero local target within 100 bar (10 MPa).",
+    "batchError": "Nothing was imported. Enter numbers only, using a decimal point and the separators described above.",
+    "emptyBatch": "Paste at least one reading.",
+    "domainTable": "Reference table weather: 60–120 °F (15.6–48.9 °C), RH 10–85%. Outside this range, the baseline is an extrapolation.",
+    "domainOlive": "Olive linear-fit VPD range: 1.5–3.5 kPa. Outside this range, the baseline is an extrapolation.",
+    "domainGrape": "Reported grape study weather: VPD 1.19–8.71 kPa. Outside this range, the baseline is an extrapolation.",
+    "limitedSamples": "Only {n} readings. Sample more representative trees or vines before making a block-wide decision.",
+    "spreadNote": "The reading range exceeds 5 bar (0.5 MPa). Check spatial variability, irrigation uniformity, and sampling technique; the mean can hide stressed areas.",
+    "individualNote": "{n} of {total} readings are at or drier than the selected trigger. Check those trees or vines even if the block average has not reached the trigger.",
+    "proxyQuality": "The baseline for this crop is borrowed from prune. Treat baseline-relative results as provisional.",
+    "extrapolationQuality": "Baseline extrapolated: the current weather is outside the displayed reference range.",
+    "demoQuality": "Example data are loaded. Clear the session before entering your field measurements.",
+    "studyQuality": "Recommendation applies only to the selected study scenario, not to all cultivars or stages.",
+    "nearNote": "The average is within 0.5 bar (0.05 MPa) of the trigger. Recheck the trend; the displayed precision is not measurement accuracy.",
+    "highStress": "Very negative readings require prompt field verification. Check soil moisture, ET, root health, irrigation delivery, and the measurement method.",
+    "added": "Added {n} readings.",
+    "cleared": "Session cleared.",
+    "demoLoaded": "Illustrative almond example loaded.",
+    "exported": "Session CSV exported.",
+    "plotTitle": "Baseline, trigger, and individual stem water potential readings in {unit}. More negative values are to the right.",
+    "noPlot": "Add weather and readings to draw the comparison.",
+    "modelAlmond": "Published almond validation of the shared Prunus baseline.",
+    "modelWalnut": "Linear parameterization checked against the UC Davis walnut baseline chart.",
+    "modelOlive": "Published empirical olive baseline; fitted at VPD 1.5–3.5 kPa.",
+    "modelGrape": "Published California midday stem baseline; not midday leaf water potential.",
+    "modelProxy": "Borrowed prune equation, included at the user’s request. Not a separately validated species baseline.",
+    "proxyTag": "BORROWED",
+    "printed": "Session generated",
+    "guideExport": "Guide only. Confirm tree/vine water stress with soil moisture and ET.",
+    "referenceDescription": "Published evidence supporting the calculation or field interpretation.",
+    "targetDetails": "Target & source details",
+    "samplingTips": "Sampling tips",
+    "readingDetails": "Reading details",
+    "stressHeading": "Water stress",
+    "targetComparison": "Irrigation target",
+    "localTargetShort": "Selected target",
+    "stressPending": "Awaiting readings",
+    "stressNone": "No / low stress",
+    "stressMinimal": "Minimal stress",
+    "stressMild": "Mild stress",
+    "stressMildModerate": "Mild to moderate stress",
+    "stressModerate": "Moderate stress",
+    "stressModerateSevere": "Moderate to severe stress",
+    "stressHigh": "High stress",
+    "stressVeryHigh": "Very high stress",
+    "stressSevere": "Severe stress",
+    "stressSetTarget": "Set a target",
+    "belowTarget": "Below target",
+    "nearTarget": "Near target",
+    "beyondTarget": "At / beyond target",
+    "lessStress": "Less stress",
+    "moreStress": "More stress",
+    "generalClassHint": "General SWP class. Irrigation uses the stage-specific trigger.",
+    "targetBarHint": "Target comparison; stress classes are not assigned for this crop.",
+    "exampleAlert": "Example data · clear before using field readings.",
+    "rangeAlert": "Baseline extrapolated · review details.",
+    "proxyAlert": "Reference baseline · see target details.",
+    "variableAlert": "Variable readings · check individual trees.",
+    "shortLow": "Low",
+    "shortMinimal": "Min.",
+    "shortMild": "Mild",
+    "shortMildModerate": "Mild / mod.",
+    "shortModerate": "Mod.",
+    "shortModerateSevere": "Mod. / severe",
+    "shortHigh": "High",
+    "shortVeryHigh": "V. high",
+    "shortSevere": "Sev.",
+    "seasonNote": "Waiting until almond SWP is 1–2 bar below baseline before beginning seasonal irrigation could compromise crop performance, according to recent research.",
+    "readSource": "Source",
+    "excludedCropsNote": "Established crop-specific SWP baselines have not been confirmed for peach, apricot, or cherry. The prune baseline can offer a provisional reference, but SWP is no longer recommended on its own for timing the first irrigation in prune.",
+    "configuredRangeNote": "Configured range: {range} below baseline. Calculations use its midpoint, {trigger} below baseline.",
+    "stageLabel": "Growth stage",
+    "customTargetOption": "Enter a local target",
+    "publishedTargetOption": "Published · {value} {basis}",
+    "belowBaselineShort": "below baseline",
+    "absoluteShort": "SWP",
+    "stageAlmondGrowth": "Shoot growth & nut sizing",
+    "stageAlmondHull": "Hull split",
+    "stagePostharvest": "Postharvest",
+    "stageWalnutGrowing": "Growth & nut development",
+    "stageOliveEarly": "Vegetative growth & flowering",
+    "stageOlivePit": "Pit hardening",
+    "stageOliveFruit": "Fruit expansion",
+    "stageOliveOil": "Oil accumulation",
+    "stageGrapeTable": "Preharvest · table grapes",
+    "stageGrapeWine": "Veraison to harvest · wine grapes",
+    "stageGrapeEarly": "Early growth & flowering",
+    "stageGrapeBerry": "Berry growth · before veraison",
+    "stressModerateHigh": "Moderate to high stress",
+    "stressExtreme": "Extreme stress",
+    "shortModerateHigh": "Mod. / high",
+    "shortExtreme": "Ext.",
+    "pistachio": "Pistachio",
+    "rangeTo": "to",
+    "wellWateredReference": "Well-watered reference",
+    "fixedReference": "Published range; not weather-adjusted.",
+    "stageRangeLabel": "Stage SWP range",
+    "stageRangeCaption": "Absolute SWP check",
+    "stagePistachio1": "Stage 1 · Shell expansion",
+    "stagePistachio2": "Stage 2 · Shell hardening",
+    "stagePistachio3": "Stage 3 · Kernel fill & shell split",
+    "stagePistachioPost": "Postharvest · Bud development",
+    "pistachioStage1": "Stage 1 · Shell expansion",
+    "pistachioStage2": "Stage 2 · Shell hardening",
+    "pistachioStage3": "Stage 3 · Kernel fill & shell split",
+    "pistachioPost": "Postharvest · Bud development",
+    "pistachioSummary1": "Early May · 100% ETc; avoid stress.",
+    "pistachioSummary2": "Mid-May to end of June · about 50% ETc.",
+    "pistachioSummary3": "Late June to harvest · 100% ETc; avoid stress.",
+    "pistachioSummaryPost": "Harvest to leaf drop · about 25% ETc.",
+    "pistachioWeatherHelp": "Optional for pistachio; checks use absolute SWP ranges.",
+    "pistachioStartText": "Enter SWP readings to compare with the selected stage.",
+    "pistachioRangeNote": "SWP checks support the stage ETc plan and soil-moisture monitoring. Adjust dates to your variety and region. Confirm deficit plans locally, especially for early-harvest varieties.",
+    "protocolPistachio": "Measure around 12:30–2:30 pm on clear days. Use healthy, fully expanded shaded leaves near the trunk or a main scaffold. Bag for at least 10 minutes, then keep the leaf bagged and seal it promptly in the pressure bomb.",
+    "modelPistachio": "Published SWP range near field capacity. Pistachio stage checks use absolute SWP; the reference is not weather-adjusted.",
+    "pistachioReferenceEquation": "−0.9 to −1.1 (well-watered)",
+    "rangeWithin": "Within stage range",
+    "rangeWetter": "Wetter than range",
+    "rangeDrier": "Drier than range",
+    "stageDrierLabel": "DRIER THAN STAGE RANGE",
+    "stageDrierTitle": "Consider irrigation",
+    "stageDrierText": "Confirm with soil moisture and ET; check irrigation-system output.",
+    "stageWithinLabel": "STAGE RANGE MET",
+    "stageWithinTitle": "Continue the stage plan",
+    "stageWithinText": "No extra irrigation indicated by SWP. Keep checking soil moisture and ET.",
+    "stageWetterLabel": "WETTER THAN STAGE RANGE",
+    "stageWetterTitle": "No extra irrigation indicated",
+    "stageWetterText": "Follow the stage ETc plan and check soil moisture before adding water."
+  },
+  "es": {
+    "skip": "Ir a la calculadora",
+    "brand": "TreeVineCue",
+    "contactHeading": "¿Preguntas sobre el riego?",
+    "contactRole": "Asesor de Riego y Suelos · Extensión Cooperativa de la Universidad de California",
+    "contactProfile": "Perfil de UCCE",
+    "askQuestion": "Hacer una pregunta",
+    "region": "NORTE DEL VALLE DE SAN JOAQUÍN",
+    "navCalculator": "Calculadora",
+    "navMethod": "Método de campo",
+    "navSources": "Fuentes",
+    "eyebrow": "QUE LA PLANTA ORIENTE EL PLAN",
+    "title1": "TreeVineCue",
+    "title2": "Calculadora de Riego",
+    "intro": "Potencial hídrico del tallo medido con una cámara de presión.",
+    "herotag1": "Líneas base publicadas",
+    "herotag2": "Múltiples lecturas",
+    "herotag3": "Inglés y español",
+    "workspace": "Calculadora",
+    "sessionSubtitle": "Un cultivo, un bloque y un mismo período de medición al mediodía.",
+    "temperatureUnits": "Temperatura",
+    "english": "Inglés · °F",
+    "metric": "Métrico · °C",
+    "contextHeading": "Datos del campo",
+    "contextSub": "Ajuste la línea base a su campo.",
+    "cropLabel": "Cultivo",
+    "blockLabel": "Bloque (opcional)",
+    "blockPlaceholder": "p. ej., Bloque norte",
+    "profileLabel": "Umbral de riego",
+    "customType": "Tipo de umbral local",
+    "relativeTarget": "Diferencia por debajo de la línea base",
+    "absoluteTarget": "Potencial hídrico absoluto",
+    "customHelp": "Use un umbral acordado con su asesor local. Este valor lo elige el usuario; no es un umbral validado por la calculadora.",
+    "scopeLabel": "El estudio corresponde a mi cultivar, etapa y objetivo.",
+    "humidityLabel": "Humedad relativa (%)",
+    "weatherHelp": "Use las condiciones al tomar las muestras.",
+    "readingsHeading": "Lecturas de presión",
+    "pressureUnits": "Unidades de presión",
+    "readingNote": "Una lectura por árbol. Ingrese presión positiva o potencial negativo.",
+    "treeLabel": "ID del árbol / vid",
+    "addReading": "Añadir lectura",
+    "addFive": "+ 5 filas",
+    "pasteTitle": "Pegar varias lecturas",
+    "batchPlaceholder": "9.8, 10.2, 10.8, 9.9, 10.3",
+    "batchHelp": "Separe los números con espacios, comas, punto y coma o saltos de línea. Use punto decimal (10.5). Todos los valores usan la unidad de presión actual.",
+    "importBatch": "Agregar lecturas",
+    "demo": "Ver ejemplo",
+    "clear": "Borrar",
+    "resultHeading": "Resultados en vivo",
+    "live": "RESULTADO ACTUAL",
+    "example": "DATOS DE EJEMPLO",
+    "averageLabel": "POTENCIAL PROMEDIO DEL TALLO",
+    "meanEmpty": "Añada sus lecturas de presión.",
+    "baselineLabel": "Línea base",
+    "wetSoil": "Esperado con suelo húmedo",
+    "proxyBaseline": "Referencia tomada del ciruelo",
+    "triggerLabel": "Umbral de riego",
+    "referenceLabel": "Referencia histórica",
+    "selectGoal": "Según el objetivo elegido",
+    "deltaLabel": "Bajo la línea base",
+    "aboveLabel": "Sobre la línea base",
+    "wetter": "Menos negativo · más húmedo",
+    "drier": "Más negativo · más seco",
+    "baselineLegend": "Línea base",
+    "targetLegend": "Umbral",
+    "meanLegend": "Promedio y lecturas",
+    "startLabel": "AÑADA LECTURAS",
+    "startTitle": "Su resultado aparecerá aquí",
+    "startText": "Ingrese las condiciones y las lecturas para comenzar.",
+    "guideTitle": "Solo como guía.",
+    "guideText": "Confirme el estrés hídrico con humedad del suelo y ET antes de regar.",
+    "export": "Exportar CSV",
+    "print": "Imprimir / PDF",
+    "localOnly": "Los cálculos se realizan en su navegador. No requiere cuenta ni clave API.",
+    "methodHeading": "Método de campo",
+    "method1Title": "Mida de forma consistente",
+    "method1": "Use hojas sanas y sombreadas cerca de ramas principales. Mida cerca del mediodía solar; mantenga la hoja embolsada después de cortarla. Siga el protocolo de equilibración del cultivo.",
+    "method2Title": "Compare con contexto",
+    "method2": "La línea base se ajusta a la temperatura y la humedad. Es una referencia de suelo húmedo, no un potencial para mantener toda la temporada. La etapa y el objetivo determinan el umbral.",
+    "method3Title": "Confirme antes de regar",
+    "method3": "Revise la humedad del suelo, la ET, el funcionamiento del riego y las tendencias entre visitas. El potencial del tallo por sí solo no determina la lámina ni el tiempo de riego.",
+    "evidenceTitle": "Líneas base, umbrales y fuentes publicadas",
+    "evidenceIntro": "Una línea base publicada y un umbral de riego son conceptos diferentes. Algunos umbrales operativos se eligieron dentro de rangos publicados; los umbrales de estudios requieren una etapa y un objetivo correspondientes.",
+    "equationHeading": "Línea base / referencia (MPa); DPV en kPa",
+    "evidenceHeading": "Evidencia y uso",
+    "equationNote": "T es la temperatura del aire en °C. Un ΔSWP positivo indica un promedio más negativo (más seco) que la línea base. Un ΔSWP negativo se conserva e indica un promedio por encima de ella. La media aritmética incluye todas las lecturas válidas no vacías; no se eliminan valores atípicos.",
+    "firstTitle": "Primer riego: no existe una regla universal de 1 bar",
+    "firstSummary": "La orientación antigua para almendro mencionaba 1 bar (0.1 MPa) por debajo de la línea base. Orientación más reciente de Extensión UC advierte contra iniciar el riego de almendro usando solo el potencial del tallo. Para nogal, la guía publicada respalda aproximadamente 2–3 bar por debajo de la línea base. Aquí no se establece un umbral de primer riego de 1 bar para olivo, vid, duraznero, albaricoquero ni cerezo.",
+    "sourcesDate": "Fuentes consultadas el 5 de diciembre de 2026. Esta calculadora educativa es independiente; las organizaciones citadas no han avalado su implementación.",
+    "footerTitle": "TreeVineCue · Calculadora de Riego",
+    "footerText": "Guía educativa para interpretar datos de campo. Confirme el estrés hídrico con humedad del suelo y ET. ",
+    "version": "Versión 1.3 · Diciembre de 2026",
+    "almond": "Almendro",
+    "walnut": "Nogal",
+    "olive": "Olivo",
+    "grape": "Vid",
+    "peach": "Duraznero",
+    "apricot": "Albaricoquero",
+    "cherry": "Cerezo",
+    "almondGrowth": "Crecimiento y tamaño de nuez · {value} bajo línea base",
+    "almondHull": "Apertura del pelón · {value} bajo línea base",
+    "almondPost": "Poscosecha · {value} bajo línea base",
+    "almondFirst": "Primer riego · revisar humedad del suelo y ET",
+    "walnutRoutine": "Riego habitual · {value} bajo línea base",
+    "walnutFirst": "Primer riego · {value} bajo línea base",
+    "localTarget": "Umbral del asesor local · ingrese un valor",
+    "olivePit": "Endurecimiento del hueso · límite del estudio {value}",
+    "oliveFruit": "Expansión del fruto · límite del estudio {value}",
+    "oliveOil": "Acumulación de aceite · límite del estudio {value}",
+    "grapeTable": "Uva de mesa, precosecha · estudio {value}",
+    "grapeOregon": "Pinot noir de Oregón, primer riego · estudio {value}",
+    "peachOH": "O’Henry, crecimiento del fruto III · estudio {value}",
+    "apricotRojo": "Rojo Carlet, RDC en poscosecha tardía · {value}",
+    "cherryPrime": "Prime Giant, RDC en poscosecha · {value}",
+    "growthNote": "Rango publicado: {range} por debajo de la línea base. El umbral operativo usa el punto medio del rango.",
+    "walnutFirstNote": "Umbral operativo: extremo más húmedo del rango publicado de {range} por debajo de la línea base. Verifique la tendencia en otra visita, la humedad de la zona radical y la ET.",
+    "localNote": "No se asigna un umbral universal a este cultivo u objetivo. Seleccione un estudio publicado adecuado o ingrese un umbral apropiado para su situación.",
+    "proxyText": "Línea base prestada: duraznero, albaricoquero y cerezo usan la ecuación del ciruelo para comparación. Es una extrapolación, no una línea base validada por separado para este cultivo. Los umbrales absolutos de los estudios son independientes de esta referencia.",
+    "studyNote": "Referencia específica de un estudio, no un umbral universal. Confirme que el cultivar, la etapa y el objetivo de manejo correspondan antes de usar la recomendación.",
+    "olivePitNote": "Solo para olivos adultos durante el endurecimiento del hueso. Se usa −2 MPa, el extremo más húmedo del rango de déficit de −2 a −3 MPa. No es un objetivo para árboles jóvenes o floración.",
+    "oliveFruitNote": "Expansión del fruto en olivos adultos. Se usa −1.5 MPa como límite operativo; también importan el tamaño del fruto y el estrés previo.",
+    "oliveOilNote": "Solo para olivos adultos destinados a aceite durante su acumulación. El límite operativo es −2 MPa; no es un objetivo de tamaño para aceituna de mesa.",
+    "grapeTableNote": "Se propuso un umbral precosecha de −0.8 MPa para uvas de mesa anisohídricas en Sudáfrica. No lo transfiera automáticamente a uvas para vino.",
+    "grapeOregonNote": "Estudio exploratorio de una temporada en Pinot noir de Oregón: iniciar cerca de −0.7 MPa favoreció el rendimiento. No es un umbral general para vino ni una regla de 1 bar bajo la línea base.",
+    "peachOHNote": "Solo durazno O’Henry, etapa III: se usa −1.12 MPa, límite de respuesta de la masa seca del fruto, como referencia operativa. No es un umbral universal de riego para todos los cultivares.",
+    "apricotRojoNote": "Albaricoquero Rojo Carlet adulto en Murcia, España: el tratamiento de RDC moderado en poscosecha tardía usó −1.5 MPa. No aplica al crecimiento sensible del fruto ni a poscosecha temprana.",
+    "cherryPrimeNote": "Solo cerezo dulce Prime Giant en RDC de poscosecha: el estudio propuso −1.3 MPa. No corresponde al tamaño del fruto en precosecha ni a todos los cultivares.",
+    "firstAlmond": "Primer riego: el valor de 1 bar por debajo de la línea base es solo una referencia histórica. Orientación más reciente de Extensión UC advierte contra iniciar el riego de almendro usando solo el potencial del tallo. Use humedad de la zona radical y un balance de ET.",
+    "firstWalnut": "Primer riego: la guía publicada para nogal respalda aproximadamente 2–3 bar por debajo de la línea base. El umbral seleccionado es 2 bar (0.2 MPa), no una regla universal de 1 bar. Confirme una tendencia repetible.",
+    "firstOther": "Primer riego: no se asigna una regla universal de 1 bar bajo la línea base para este cultivo. Use humedad del suelo, ET y orientación local para decidir el inicio de la temporada.",
+    "protocolTree": "Para almendro y nogal, la guía de campo de UC indica al menos 10 minutos de embolsado antes del corte; mantenga la muestra embolsada durante la medición.",
+    "protocolOlive": "El estudio de línea base del olivo embolsó hojas o brotes durante más de 10 minutos, habitualmente 1–2 horas. Use un protocolo consistente y adecuado para olivo.",
+    "protocolGrape": "El estudio de umbral para uva de mesa embolsó las hojas durante 1 hora. Use un protocolo establecido del tallo al mediodía; las lecturas foliares sin bolsa o anteriores al amanecer no son equivalentes.",
+    "protocolStone": "Siga un protocolo del tallo al mediodía específico para el cultivo. El estudio de albaricoque usó 1.5 horas de embolsado; no mezcle lecturas foliares sin bolsa o anteriores al amanecer con SWP al mediodía.",
+    "source": "Fuente",
+    "sourceCustom": "Umbral local elegido por el usuario",
+    "readingLabel": "Lectura ({unit})",
+    "tempLabel": "Temperatura del aire (°{unit})",
+    "customRelative": "Diferencia bajo línea base ({unit})",
+    "customAbsolute": "Magnitud del potencial absoluto ({unit})",
+    "entries": "{n} lecturas",
+    "entry": "1 lectura",
+    "removeReading": "Eliminar lectura {n}",
+    "treeAria": "ID de árbol o vid, fila {n}",
+    "readingAria": "Lectura de presión {n} ({unit})",
+    "below": "por debajo de la línea base",
+    "above": "por encima de la línea base",
+    "averageOf": "Promedio de {n} lecturas",
+    "range": "Rango",
+    "sampleSD": "DE muestral",
+    "vpdLabel": "DPV",
+    "targetWorking": "Umbral operativo",
+    "targetAbsolute": "Límite absoluto del tallo",
+    "targetLocal": "Umbral elegido por el usuario",
+    "targetHistorical": "Solo referencia; no decide el inicio",
+    "irrigateLabel": "UMBRAL ALCANZADO",
+    "irrigateTitle": "Considere regar",
+    "irrigateText": "El promedio alcanzó el umbral seleccionado.",
+    "waitLabel": "UMBRAL NO ALCANZADO",
+    "waitTitle": "Aún no se indica riego",
+    "waitText": "El promedio no ha alcanzado el umbral seleccionado.",
+    "reviewLabel": "REVISE EL CONTEXTO",
+    "firstReviewTitle": "Revise humedad del suelo + ET",
+    "firstReviewText": "No inicie el riego del almendro usando solo SWP.",
+    "needTargetTitle": "Elija un umbral de riego",
+    "needTargetText": "Ingrese un umbral local o elija un estudio adecuado.",
+    "scopeTitle": "Confirme que el estudio aplica",
+    "scopeText": "Revise el cultivar, la etapa y el objetivo.",
+    "extrapolatedTitle": "Revise las condiciones",
+    "extrapolatedText": "La línea base está fuera de su rango de referencia.",
+    "errorTitle": "Revise sus datos",
+    "errorText": "Corrija el valor señalado o faltante.",
+    "weatherMissing": "Ingrese la temperatura del aire y la humedad relativa.",
+    "temperatureError": "La temperatura debe estar entre 41 y 122 °F (5 y 50 °C).",
+    "humidityError": "La humedad relativa debe estar entre 0 y 100%.",
+    "readingError": "Revise cada lectura no vacía: use un número finito, distinto de cero, dentro de 100 bar (10 MPa).",
+    "targetError": "Ingrese un umbral local distinto de cero dentro de 100 bar (10 MPa).",
+    "batchError": "No se importó ningún dato. Ingrese solo números con punto decimal y los separadores descritos.",
+    "emptyBatch": "Pegue al menos una lectura.",
+    "domainTable": "Rango de la tabla: 60–120 °F (15.6–48.9 °C), HR 10–85%. Fuera del rango, la línea base es extrapolada.",
+    "domainOlive": "Rango del ajuste lineal del olivo: DPV 1.5–3.5 kPa. Fuera del rango, la línea base es extrapolada.",
+    "domainGrape": "Condiciones del estudio de vid: DPV 1.19–8.71 kPa. Fuera del rango, la línea base es extrapolada.",
+    "limitedSamples": "Solo {n} lecturas. Muestree más árboles o vides representativos antes de decidir para todo el bloque.",
+    "spreadNote": "El rango de lecturas supera 5 bar (0.5 MPa). Revise variación espacial, uniformidad de riego y técnica; el promedio puede ocultar zonas estresadas.",
+    "individualNote": "{n} de {total} lecturas alcanzan o superan en sequedad el umbral seleccionado. Revise esos árboles o vides aunque el promedio del bloque no alcance el umbral.",
+    "proxyQuality": "La línea base de este cultivo es prestada del ciruelo. Considere provisionales los resultados relativos a ella.",
+    "extrapolationQuality": "Línea base extrapolada: las condiciones actuales están fuera del rango de referencia mostrado.",
+    "demoQuality": "Se cargaron datos de ejemplo. Borre la sesión antes de ingresar sus mediciones de campo.",
+    "studyQuality": "La recomendación corresponde solo al escenario del estudio seleccionado, no a todos los cultivares o etapas.",
+    "nearNote": "El promedio está a menos de 0.5 bar (0.05 MPa) del umbral. Verifique la tendencia; la precisión numérica mostrada no es la exactitud de la medición.",
+    "highStress": "Las lecturas muy negativas requieren pronta verificación en campo. Revise humedad del suelo, ET, raíces, entrega de riego y método de medición.",
+    "added": "Se agregaron {n} lecturas.",
+    "cleared": "Sesión borrada.",
+    "demoLoaded": "Se cargó un ejemplo ilustrativo de almendro.",
+    "exported": "Se exportó la sesión CSV.",
+    "plotTitle": "Línea base, umbral y lecturas individuales del potencial del tallo en {unit}. Los valores más negativos están a la derecha.",
+    "noPlot": "Añada condiciones meteorológicas y lecturas para dibujar la comparación.",
+    "modelAlmond": "Validación publicada en almendro de la línea base compartida de Prunus.",
+    "modelWalnut": "Parametrización lineal comprobada con la tabla de línea base de nogal de UC Davis.",
+    "modelOlive": "Línea base empírica publicada para olivo; ajuste con DPV de 1.5–3.5 kPa.",
+    "modelGrape": "Línea base publicada del tallo al mediodía en California; no es potencial foliar al mediodía.",
+    "modelProxy": "Ecuación del ciruelo prestada, incluida a petición del usuario. No es una línea base validada por separado para esta especie.",
+    "proxyTag": "PRESTADA",
+    "printed": "Sesión generada",
+    "guideExport": "Solo como guía. Confirme el estrés de árboles/vides con humedad del suelo y ET.",
+    "referenceDescription": "Evidencia publicada que respalda el cálculo o la interpretación en campo.",
+    "targetDetails": "Detalles del umbral y la fuente",
+    "samplingTips": "Consejos de muestreo",
+    "readingDetails": "Detalles de las lecturas",
+    "stressHeading": "Estrés hídrico",
+    "targetComparison": "Umbral de riego",
+    "localTargetShort": "Umbral elegido",
+    "stressPending": "Esperando lecturas",
+    "stressNone": "Sin estrés / bajo",
+    "stressMinimal": "Estrés mínimo",
+    "stressMild": "Estrés leve",
+    "stressMildModerate": "Estrés leve a moderado",
+    "stressModerate": "Estrés moderado",
+    "stressModerateSevere": "Estrés moderado a severo",
+    "stressHigh": "Estrés alto",
+    "stressVeryHigh": "Estrés muy alto",
+    "stressSevere": "Estrés severo",
+    "stressSetTarget": "Defina un umbral",
+    "belowTarget": "Bajo el umbral",
+    "nearTarget": "Cerca del umbral",
+    "beyondTarget": "Umbral alcanzado",
+    "lessStress": "Menos estrés",
+    "moreStress": "Más estrés",
+    "generalClassHint": "Clase general de SWP. El riego usa el umbral de la etapa.",
+    "targetBarHint": "Comparación con el umbral; no se asignan clases de estrés a este cultivo.",
+    "exampleAlert": "Datos de ejemplo · borre antes de usar lecturas de campo.",
+    "rangeAlert": "Línea base extrapolada · revise los detalles.",
+    "proxyAlert": "Línea base de referencia · vea detalles del umbral.",
+    "variableAlert": "Lecturas variables · revise árboles individuales.",
+    "shortLow": "Bajo",
+    "shortMinimal": "Mín.",
+    "shortMild": "Leve",
+    "shortMildModerate": "Leve / mod.",
+    "shortModerate": "Mod.",
+    "shortModerateSevere": "Mod. / severo",
+    "shortHigh": "Alto",
+    "shortVeryHigh": "Muy alto",
+    "shortSevere": "Sev.",
+    "seasonNote": "Según estudios recientes, esperar a que el SWP del almendro esté 1–2 bar por debajo de la línea base para iniciar el riego podría afectar el desempeño productivo.",
+    "readSource": "Fuente",
+    "excludedCropsNote": "No se han confirmado líneas base de SWP establecidas y específicas para duraznero, albaricoquero ni cerezo. La línea base del ciruelo puede servir como referencia provisional, pero ya no se recomienda usar solo el SWP para decidir el primer riego del ciruelo.",
+    "configuredRangeNote": "Rango configurado: {range} por debajo de la línea base. Los cálculos usan el punto medio: {trigger} por debajo de la línea base.",
+    "stageLabel": "Etapa de crecimiento",
+    "customTargetOption": "Ingresar un umbral local",
+    "publishedTargetOption": "Publicado · {value} {basis}",
+    "belowBaselineShort": "bajo línea base",
+    "absoluteShort": "SWP",
+    "stageAlmondGrowth": "Crecimiento de brotes y tamaño de nuez",
+    "stageAlmondHull": "Apertura del pelón",
+    "stagePostharvest": "Poscosecha",
+    "stageWalnutGrowing": "Crecimiento y desarrollo de la nuez",
+    "stageOliveEarly": "Crecimiento vegetativo y floración",
+    "stageOlivePit": "Endurecimiento del hueso",
+    "stageOliveFruit": "Expansión del fruto",
+    "stageOliveOil": "Acumulación de aceite",
+    "stageGrapeTable": "Precosecha · uva de mesa",
+    "stageGrapeWine": "Envero a cosecha · uva para vino",
+    "stageGrapeEarly": "Crecimiento inicial y floración",
+    "stageGrapeBerry": "Crecimiento de baya · antes del envero",
+    "stressModerateHigh": "Estrés moderado a alto",
+    "stressExtreme": "Estrés extremo",
+    "shortModerateHigh": "Mod. / alto",
+    "shortExtreme": "Ext.",
+    "pistachio": "Pistachero",
+    "rangeTo": "a",
+    "wellWateredReference": "Referencia con buen riego",
+    "fixedReference": "Rango publicado; sin ajuste meteorológico.",
+    "stageRangeLabel": "Rango de SWP de la etapa",
+    "stageRangeCaption": "Comprobación de SWP absoluto",
+    "stagePistachio1": "Etapa 1 · Expansión de la cáscara",
+    "stagePistachio2": "Etapa 2 · Cáscara: endurecimiento",
+    "stagePistachio3": "Etapa 3 · Llenado y apertura",
+    "stagePistachioPost": "Poscosecha · Desarrollo de yemas",
+    "pistachioStage1": "Etapa 1 · Expansión de la cáscara",
+    "pistachioStage2": "Etapa 2 · Endurecimiento de la cáscara",
+    "pistachioStage3": "Etapa 3 · Llenado y apertura de la cáscara",
+    "pistachioPost": "Poscosecha · Desarrollo de yemas",
+    "pistachioSummary1": "Principios de mayo · 100% de ETc; evite el estrés.",
+    "pistachioSummary2": "Mediados de mayo a fines de junio · alrededor del 50% de ETc.",
+    "pistachioSummary3": "Fines de junio a cosecha · 100% de ETc; evite el estrés.",
+    "pistachioSummaryPost": "Cosecha a caída de hojas · alrededor del 25% de ETc.",
+    "pistachioWeatherHelp": "Opcional para pistachero; se usan rangos de SWP absoluto.",
+    "pistachioStartText": "Ingrese lecturas de SWP para comparar con la etapa elegida.",
+    "pistachioRangeNote": "El SWP complementa el plan de ETc de la etapa y el monitoreo de humedad del suelo. Ajuste las fechas a su variedad y región. Confirme los planes de déficit localmente, sobre todo para variedades de cosecha temprana.",
+    "protocolPistachio": "Mida entre las 12:30 y 14:30 en días despejados. Use hojas sanas, expandidas y sombreadas cerca del tronco o una rama principal. Embolse al menos 10 minutos; mantenga la hoja embolsada y séllela pronto en la cámara de presión.",
+    "modelPistachio": "Rango publicado de SWP cerca de capacidad de campo. Las comprobaciones por etapa usan SWP absoluto; la referencia no se ajusta al tiempo meteorológico.",
+    "pistachioReferenceEquation": "−0.9 a −1.1 (bien regado)",
+    "rangeWithin": "Dentro del rango de la etapa",
+    "rangeWetter": "Más húmedo que el rango",
+    "rangeDrier": "Más seco que el rango",
+    "stageDrierLabel": "MÁS SECO QUE EL RANGO DE LA ETAPA",
+    "stageDrierTitle": "Considere regar",
+    "stageDrierText": "Confirme con humedad del suelo y ET; revise el caudal del sistema de riego.",
+    "stageWithinLabel": "RANGO DE LA ETAPA ALCANZADO",
+    "stageWithinTitle": "Continúe el plan de la etapa",
+    "stageWithinText": "El SWP no indica riego adicional. Siga revisando la humedad del suelo y la ET.",
+    "stageWetterLabel": "MÁS HÚMEDO QUE EL RANGO DE LA ETAPA",
+    "stageWetterTitle": "No se indica riego adicional",
+    "stageWetterText": "Siga el plan de ETc de la etapa y revise la humedad del suelo antes de añadir agua."
+  }
+};
+const REFERENCES = {
+  "ucmanual": {
+    "url": "https://ucanr.edu/sites/default/files/2018-05/283498.pdf",
+    "en": "Fulton, Grant, Buchner & Connell (2014) · UC ANR Publication 8503",
+    "es": "Fulton, Grant, Buchner y Connell (2014) · Publicación UC ANR 8503",
+    "noteEn": "Using the Pressure Chamber for Irrigation Management in Walnut, Almond, and Prune. Field technique, crop interpretation, and weather-dependent baselines.",
+    "noteEs": "Uso de la cámara de presión para manejar el riego en nogal, almendro y ciruelo. Técnica de campo, interpretación y líneas base meteorológicas."
+  },
+  "uctable": {
+    "url": "https://ucanr.edu/sites/default/files/2018-07/286694.pdf",
+    "en": "Ken Shackel, UC Davis · Walnut SWP baseline chart",
+    "es": "Ken Shackel, UC Davis · Tabla de línea base de nogal",
+    "noteEn": "Reference midday SWP for fully irrigated walnut at different air temperatures and relative humidities. This is a baseline reference, not a standalone irrigation trigger.",
+    "noteEs": "SWP del nogal bien regado según temperatura del aire y humedad relativa. Es una línea base, no un umbral de riego por sí sola."
+  },
+  "almond": {
+    "url": null,
+    "en": "Fulton & Milliron (2019) · Advanced SWP Interpretation in Almond",
+    "es": "Fulton y Milliron (2019) · Interpretación avanzada de SWP en almendro",
+    "noteEn": "UCCE guidance: 2–4 bar below baseline for growth/nut sizing and postharvest; 4–8 bar during hull split. Calculations use the range midpoint.",
+    "noteEs": "Guía UCCE: 2–4 bar bajo línea base para crecimiento/tamaño de nuez y poscosecha; 4–8 bar en apertura del pelón. Se usa el punto medio."
+  },
+  "walnut": {
+    "url": null,
+    "en": "Fulton & Milliron (2018/2019) · Advanced SWP Interpretation in Walnut",
+    "es": "Fulton y Milliron (2018/2019) · Interpretación avanzada de SWP en nogal",
+    "noteEn": "UCCE guidance: about 2–3 bar below baseline immediately before irrigation. The working trigger here is 2.5 bar below baseline.",
+    "noteEs": "Guía UCCE: aproximadamente 2–3 bar bajo línea base antes del riego. Aquí se usa un umbral operativo de 2.5 bar."
+  },
+  "prunus": {
+    "url": "https://ishs.org/ishs-article/470_43/",
+    "en": "Almond baseline · Shackel et al. (1998)",
+    "es": "Línea base de almendro · Shackel et al. (1998)",
+    "noteEn": "Water stress responses of almond trees under field conditions. Same wet-soil relationship as the McCutchan–Shackel prune equation.",
+    "noteEs": "Respuesta al estrés hídrico en almendro de campo. Misma relación de suelo húmedo que la ecuación de ciruelo de McCutchan y Shackel."
+  },
+  "olive": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8663634/",
+    "en": "Olive baseline & stage guidance · Shackel et al. (2021)",
+    "es": "Línea base y etapas del olivo · Shackel et al. (2021)",
+    "noteEn": "Frontiers in Plant Science 12:791711. Figure 6 gives the empirical baseline; Table 4 gives stage-specific SWP guidance.",
+    "noteEs": "Frontiers in Plant Science 12:791711. La Figura 6 presenta la línea base empírica; la Tabla 4 orienta según la etapa."
+  },
+  "olivestress": {
+    "url": "https://www.mdpi.com/2073-4441/10/3/342",
+    "en": "Olive stress classes · Marino et al. (2018)",
+    "es": "Clases de estrés en olivo · Marino et al. (2018)",
+    "noteEn": "Water 10:342. Physiological classes: above −2 MPa, −2 to −3.5 MPa, and below −3.5 MPa. Stage-specific irrigation targets can be wetter.",
+    "noteEs": "Water 10:342. Clases fisiológicas: sobre −2 MPa, de −2 a −3.5 MPa y bajo −3.5 MPa. Los umbrales de riego por etapa pueden ser más húmedos."
+  },
+  "grape": {
+    "url": "https://doi.org/10.5344/ajev.2007.58.2.173",
+    "en": "Grapevine baseline · Williams & Baeza (2007)",
+    "es": "Línea base de vid · Williams y Baeza (2007)",
+    "noteEn": "American Journal of Enology and Viticulture 58:173–181. California midday stem baseline: −0.229 − 0.068 × VPD (MPa and kPa).",
+    "noteEs": "American Journal of Enology and Viticulture 58:173–181. Línea base del tallo al mediodía en California: −0.229 − 0.068 × DPV (MPa y kPa)."
+  },
+  "grapetable": {
+    "url": "https://www.scielo.org.za/scielo.php?pid=S2224-79042022000200001&script=sci_arttext",
+    "en": "Table-grape threshold · Myburgh & Howell (2022)",
+    "es": "Umbral de uva de mesa · Myburgh y Howell (2022)",
+    "noteEn": "South African Journal of Enology and Viticulture 43(2), DOI 10.21548/43-2-4700. Preharvest reference: −0.8 MPa.",
+    "noteEs": "South African Journal of Enology and Viticulture 43(2), DOI 10.21548/43-2-4700. Referencia precosecha: −0.8 MPa."
+  },
+  "pistachio2021": {
+    "url": "https://www.sjvtandv.com/blog/2021-pistachio-irrigation-mitigation-strategies-for-drought",
+    "en": "Culumber & Zaccaria (2021) · Pistachio Irrigation: Mitigation Strategies for Drought",
+    "es": "Culumber y Zaccaria (2021) · Riego de pistachero: estrategias para mitigar la sequía",
+    "noteEn": "UCCE guidance cited in the supplied handout. Well-watered midday SWP about −9 to −11 bar; stage-II deficit guidance about 50% ETc and −15 to −18 bar.",
+    "noteEs": "Guía UCCE citada en el folleto proporcionado. SWP al mediodía con buen riego de −9 a −11 bar; etapa II con déficit: cerca del 50% de ETc y −15 a −18 bar."
+  },
+  "pistachio2022": {
+    "url": "https://ucanr.edu/sites/default/files/2022-02/362951.pdf",
+    "en": "Culumber (2022) · Water Management Strategies During Drought · Pistachio Day",
+    "es": "Culumber (2022) · Estrategias de manejo del agua durante sequía · Día del Pistacho",
+    "noteEn": "UCCE, Statewide Pistachio Day, January 19, 2022. Slides 33 and 35: well-watered SWP −9 to −11 bar; stage II/postharvest −15 to −18 bar; about 50% ETc in stage II and 25% postharvest. Avoid stress in stages I and III. Evidence is strongest for Kerman; early-harvest varieties need more research.",
+    "noteEs": "UCCE, Día Estatal del Pistacho, 19 de enero de 2022. Diapositivas 33 y 35: SWP con buen riego de −9 a −11 bar; etapa II/poscosecha de −15 a −18 bar; cerca del 50% de ETc en etapa II y 25% en poscosecha. Evite estrés en etapas I y III. La evidencia es más sólida para Kerman; falta investigación en variedades tempranas."
+  }
+};
+</script>
+<script>(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const state={lang:'en',crop:'almond',profile:'almond-growth',stage:'almond-growth',targetMode:'published',pressure:'bar',temperature:'F',tempC:null,rh:null,rows:[],nextId:1,customMPa:null,customRaw:'',customBad:false,tempBad:false,rhBad:false,isDemo:false};
+let current=null,toastTimer;
+const t=(key,params={})=>(I18N[state.lang][key]??I18N.en[key]??key).replace(/\{(\w+)\}/g,(_,key)=>params[key]??'');
+const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const number=(value,digits=state.pressure==='MPa'?2:1)=>new Intl.NumberFormat(state.lang==='es'?'es-US':'en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(Math.abs(value)<.5*10**(-digits)?0:value);
+const pressure=(value,withUnit=true)=>number(SWP.fromMPa(value,state.pressure))+(withUnit?' '+state.pressure:'');
+const editNumber=(value,digits=state.pressure==='MPa'?4:state.pressure==='psi'?2:3)=>String(Number(value.toFixed(digits)));
+function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,4000);}
+function sourceLink(id){if(id==='custom')return esc(t('sourceCustom'));const ref=REFERENCES[id];if(!ref)return '';return ref.url?`<a href="${esc(ref.url)}" target="_blank" rel="noopener noreferrer">${esc(ref[state.lang])}</a>`:`<span>${esc(ref[state.lang])}</span>`;}
+function rangeText(profile){return profile.range?profile.range.map(x=>pressure(x,false)).join('–')+' '+state.pressure:'';}
+function absoluteRangeText(range){return range.map(x=>number(SWP.fromMPa(x,state.pressure),state.pressure==='bar'?0:2)).join(' '+t('rangeTo')+' ')+' '+state.pressure;}
+function profileLabel(profile){return t(profile.label,{value:profile.kind==='absoluteRange'?absoluteRangeText(profile.range):profile.configuredRange?rangeText(profile):profile.kind==='reference'?'':pressure(profile.value)});}
+function makeRow(value='',label=''){
+  const n=value===''?null:Number(value);
+  return {id:state.nextId++,label,raw:String(value),mpa:n===null?null:SWP.toMPa(n,state.pressure),bad:n!==null&&!Number.isFinite(n)};
+}
+function populateCrop(){const select=$('crop');select.replaceChildren();for(const id of SWP.enabledCrops){const op=document.createElement('option');op.value=id;op.textContent=t(id);select.append(op);}select.value=state.crop;}
+function populateStages(){const select=$('growthStage');select.replaceChildren();for(const stage of SWP.stagesFor(state.crop)){const op=document.createElement('option');op.value=stage.id;op.textContent=t(stage.label);select.append(op);}select.value=state.stage;}
+function populateProfiles(){
+  const select=$('profile'),targets=SWP.targetsFor(state.crop,state.stage);select.replaceChildren();
+  if(!targets.some(x=>x.mode===state.targetMode))state.targetMode=targets[0].mode;
+  for(const option of targets){const p=SWP.profileFor(state.crop,option.profileId);const op=document.createElement('option');op.value=option.mode;op.textContent=option.mode==='custom'?t('customTargetOption'):t('publishedTargetOption',{value:p.kind==='absoluteRange'?absoluteRangeText(p.range):p.kind==='relative'&&p.range?rangeText(p):pressure(p.value),basis:p.kind==='relative'?t('belowBaselineShort'):t('absoluteShort')});select.append(op);}
+  select.value=state.targetMode;state.profile=SWP.profileForStage(state.crop,state.stage,state.targetMode).id;
+}
+function chooseStage(stageId){state.stage=stageId;state.targetMode=SWP.targetsFor(state.crop,state.stage)[0].mode;state.customMPa=null;state.customRaw='';state.customBad=false;$('customValue').value='';$('scopeConfirmed').checked=false;populateStages();populateProfiles();renderContext();updateResult();}
+
+function renderRows(focusId){
+  $('readingRows').replaceChildren();
+  state.rows.forEach((r,index)=>{
+    const row=document.createElement('div');row.className='readingrow';
+    const count=document.createElement('span');count.className='index';count.textContent=index+1;
+    const label=document.createElement('input');label.type='text';label.maxLength=80;label.value=r.label;label.placeholder=String(index+1).padStart(2,'0');label.setAttribute('aria-label',t('treeAria',{n:index+1}));label.addEventListener('input',()=>{r.label=label.value;markEdited();});
+    const val=document.createElement('input');val.type='number';val.step='any';val.inputMode='decimal';val.placeholder=state.pressure==='bar'?'10.0':state.pressure==='MPa'?'1.00':'145.0';val.value=r.raw;val.id='reading-'+r.id;val.setAttribute('aria-label',t('readingAria',{n:index+1,unit:state.pressure}));
+    val.addEventListener('input',()=>{r.raw=val.value;r.bad=val.validity.badInput||(val.value!==''&&!Number.isFinite(Number(val.value)));r.mpa=r.raw===''?null:SWP.toMPa(Number(r.raw),state.pressure);markEdited();updateResult();});
+    const remove=document.createElement('button');remove.type='button';remove.className='remove';remove.setAttribute('aria-label',t('removeReading',{n:index+1}));remove.title=t('removeReading',{n:index+1});remove.innerHTML='<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>';
+    remove.addEventListener('click',()=>{state.rows=state.rows.filter(x=>x.id!==r.id);if(!state.rows.length)state.rows.push(makeRow());markEdited();renderRows();updateResult();const target=state.rows[Math.min(index,state.rows.length-1)];$('reading-'+target.id)?.focus();});
+    row.append(count,label,val,remove);$('readingRows').append(row);
+  });
+  if(focusId)$('reading-'+focusId)?.focus();
+}
+function renderContext(){
+  const p=SWP.profileFor(state.crop,state.profile),crop=SWP.crops[state.crop];
+  const pistachio=state.crop==='pistachio',stage=SWP.stageFor(state.crop,state.stage);
+  document.querySelector('.resultcard').dataset.crop=state.crop;
+  $('customKind').querySelector('option[value="relative"]').disabled=pistachio;
+  if(pistachio)$('customKind').value='absolute';
+  $('customKind').disabled=pistachio;
+  $('stageSummary').hidden=!stage.summary;$('stageSummary').textContent=stage.summary?t(stage.summary):'';
+  $('baselineLabel').textContent=t(pistachio?'wellWateredReference':'baselineLabel');
+  $('deltaPanel').hidden=pistachio;
+  $('weatherHelp').textContent=t(pistachio?'pistachioWeatherHelp':'weatherHelp');
+  $('customControls').hidden=p.kind!=='custom';$('scopeControl').hidden=!p.study;
+  $('customLabel').textContent=t($('customKind').value==='absolute'?'customAbsolute':'customRelative',{unit:state.pressure});
+  $('customValue').placeholder=state.pressure==='bar'?($('customKind').value==='relative'?'3.0':'12.0'):state.pressure==='MPa'?($('customKind').value==='relative'?'0.30':'1.20'):($('customKind').value==='relative'?'43.5':'174.0');
+  let note='';
+  const map={'olive-pit':'olivePitNote','olive-table':'oliveFruitNote','olive-oil':'oliveOilNote','grape-table':'grapeTableNote','grape-oregon':'grapeOregonNote','peach-oh':'peachOHNote','apricot-rojo':'apricotRojoNote','cherry-prime':'cherryPrimeNote'};
+  if(p.kind==='absoluteRange')note=t('pistachioRangeNote');else if(p.configuredRange)note=t('configuredRangeNote',{range:rangeText(p),trigger:pressure(p.value)});else if(p.kind==='custom')note=t('localNote');else if(p.id==='walnut-first')note=t('walnutFirstNote',{range:rangeText(p)});else if(p.kind==='reference')note=t('firstReviewText');else if(map[p.id])note=t(map[p.id]);else note=t('growthNote',{range:rangeText(p)});
+  $('profileNote').textContent=note;$('profileSource').innerHTML=esc(t('source'))+': '+sourceLink(p.source);
+  $('proxyNote').hidden=!crop.proxy;$('proxyNote').textContent=t('proxyText');
+  const first=p.id==='almond-first'?'firstAlmond':p.id==='walnut-first'?'firstWalnut':null;
+  $('firstNote').hidden=!first;$('firstNote').textContent=first?t(first):'';
+  $('protocolHelp').textContent=t(pistachio?'protocolPistachio':['almond','walnut'].includes(state.crop)?'protocolTree':state.crop==='olive'?'protocolOlive':state.crop==='grape'?'protocolGrape':'protocolStone');
+}
+function renderEvidence(){
+  const table=$('baselineTable');table.replaceChildren();
+  for(const [id,crop] of Object.entries(SWP.crops).filter(([id])=>SWP.enabledCrops.includes(id))){
+    const row=document.createElement('tr');const key=id==='almond'?'modelAlmond':id==='walnut'?'modelWalnut':id==='olive'?'modelOlive':id==='grape'?'modelGrape':id==='pistachio'?'modelPistachio':'modelProxy';
+    const equation=crop.referenceRange?t('pistachioReferenceEquation'):`−${Math.abs(crop.a)} − ${Math.abs(crop.b)} × VPD`;
+    row.innerHTML=`<td><strong>${esc(t(id))}</strong>${crop.proxy?` <span class="tag">${esc(t('proxyTag'))}</span>`:''}</td><td><code>${esc(equation)}</code></td><td>${esc(t(key))}<br>${sourceLink(crop.source)}</td>`;table.append(row);
+  }
+  $('referenceList').innerHTML=Object.entries(REFERENCES).map(([id,r])=>`<article class="refitem" id="ref-${esc(id)}">${sourceLink(id)}<p>${esc(state.lang==='es'?r.noteEs:r.noteEn)}</p></article>`).join('');
+}
+function renderLanguage(){
+  document.documentElement.lang=state.lang;document.title=t('footerTitle');
+  document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
+  document.querySelectorAll('[data-placeholder]').forEach(el=>el.placeholder=t(el.dataset.placeholder));
+  $('language').querySelector('span').textContent=state.lang==='en'?'Español':'English';$('language').lang=state.lang==='en'?'es':'en';$('language').setAttribute('aria-label',state.lang==='en'?'Cambiar a español':'Switch to English');
+  $('temperatureLabel').textContent=t('tempLabel',{unit:state.temperature});$('temperatureUnit').value=state.temperature;
+  $('readingUnitLabel').textContent=t('readingLabel',{unit:state.pressure});$('pressureUnit').value=state.pressure;
+  document.querySelector('header nav').setAttribute('aria-label',state.lang==='en'?'Main navigation':'Navegación principal');
+  document.querySelector('a.brand').setAttribute('aria-label',t('footerTitle'));
+  populateCrop();populateStages();populateProfiles();renderRows();renderContext();renderEvidence();updateResult();
+}
+function markEdited(){$('resultType').textContent=t(state.isDemo?'example':'live');}
+function blankResult(){
+  current=null;$('meanValue').textContent='—';$('meanUnit').textContent=state.pressure;$('meanConversion').textContent=t('meanEmpty');$('baselineValue').textContent='—';$('targetValue').textContent='—';$('deltaValue').textContent='—';$('deltaLabel').textContent=t('deltaLabel');$('stats').textContent='';$('qualityNotes').replaceChildren();$('keyAlert').hidden=true;$('resultDetails').hidden=true;$('export').disabled=true;
+  $('baselineCaption').textContent=t(SWP.crops[state.crop].proxy?'proxyBaseline':'wetSoil');$('targetLabel').textContent=t('triggerLabel');$('targetCaption').textContent=t('selectGoal');
+  renderStressBadge(null);setStatus('empty');
+}
+function setStatus(code){
+  const keys={empty:['startLabel','startTitle','startText'],irrigate:['irrigateLabel','irrigateTitle','irrigateText'],wait:['waitLabel','waitTitle','waitText'],stageDrier:['stageDrierLabel','stageDrierTitle','stageDrierText'],stageWithin:['stageWithinLabel','stageWithinTitle','stageWithinText'],stageWetter:['stageWetterLabel','stageWetterTitle','stageWetterText'],firstReview:['reviewLabel','firstReviewTitle','firstReviewText'],needTarget:['reviewLabel','needTargetTitle','needTargetText'],scope:['reviewLabel','scopeTitle','scopeText'],extrapolated:['reviewLabel','extrapolatedTitle','extrapolatedText'],error:['reviewLabel','errorTitle','errorText']};
+  const list=keys[code]||keys.empty;$('status').dataset.state=code==='stageDrier'?'irrigate':['stageWithin','stageWetter'].includes(code)?'wait':['irrigate','wait','empty'].includes(code)?code:'review';['statusLabel','statusTitle','statusText'].forEach((id,i)=>$(id).textContent=t(list[i]));
+  if(code==='empty' && state.crop==='pistachio')$('statusText').textContent=t('pistachioStartText');
+}
+function renderStressBadge(result){
+  const badge=$('stressBadge');
+  badge.hidden=!result?.stats;
+  if(!result?.stats)return;
+  if(result.kind==='absoluteRange'){
+    badge.textContent=t('range'+result.rangeRelation[0].toUpperCase()+result.rangeRelation.slice(1));
+    badge.style.setProperty('--stress-color',result.rangeRelation==='drier'?'#db9552':'#65a77b');badge.dataset.level='active';return;
+  }
+  const scale=SWP.stressScale(result),band=scale.bands.find(b=>b.key===scale.key);
+  badge.textContent=t(scale.key);
+  badge.style.setProperty('--stress-color',band?.color||'#899f90');
+  badge.dataset.level='active';
+}
+
+function addNote(key,params={}){const p=document.createElement('p');p.className='qualitynote';p.textContent=t(key,params);$('qualityNotes').append(p);}
+function updateResult(){
+  $('resultType').textContent=t(state.isDemo?'example':'live');
+  const nonblank=state.rows.filter(x=>x.raw!==''||x.bad),n=nonblank.length;
+  $('entryCount').textContent=n===1?t('entry'):t('entries',{n});
+  $('validation').hidden=true;blankResult();
+  let error=null;
+  state.rows.forEach(row=>{
+    const bad=row.bad||(row.raw!==''&&(!Number.isFinite(row.mpa)||row.mpa===0||Math.abs(row.mpa)>10));
+    $('reading-'+row.id)?.classList.toggle('invalid',bad);$('reading-'+row.id)?.setAttribute('aria-invalid',String(bad));if(bad)error='readingError';
+  });
+  const optionalWeather=Boolean(SWP.crops[state.crop].referenceRange);
+  const hasWeather=state.tempC!==null&&state.rh!==null&&!state.tempBad&&!state.rhBad;
+  if(state.tempBad || state.tempC!==null&&(state.tempC<5||state.tempC>50))error='temperatureError';
+  else if(state.rhBad || state.rh!==null&&(state.rh<0||state.rh>100))error='humidityError';
+  else if(!optionalWeather && !hasWeather && n)error=error||'weatherMissing';
+  if(state.customBad)error='targetError';
+  if(error){$('validation').textContent=t(error);$('validation').hidden=false;setStatus('error');return;}
+  if(!hasWeather && !optionalWeather)return;
+  try{
+    const r=SWP.evaluate({cropId:state.crop,profileId:state.profile,tempC:state.tempC,rh:state.rh,readings:nonblank.map(x=>x.mpa),unit:'MPa',customKind:$('customKind').value,customValue:state.customMPa,scopeConfirmed:$('scopeConfirmed').checked});
+    current=r;$('baselineValue').textContent=r.crop.referenceRange?absoluteRangeText(r.crop.referenceRange):pressure(r.baseline);$('baselineCaption').textContent=t(r.crop.referenceRange?'fixedReference':r.crop.proxy?'proxyBaseline':'wetSoil');
+    $('targetValue').textContent=r.kind==='absoluteRange'?absoluteRangeText(r.profile.range):r.target===null?'—':pressure(r.target);
+    $('targetLabel').textContent=t(r.kind==='absoluteRange'?'stageRangeLabel':r.profile.kind==='reference'?'referenceLabel':'triggerLabel');
+    $('targetCaption').textContent=t(r.kind==='absoluteRange'?'stageRangeCaption':r.profile.kind==='reference'?'targetHistorical':r.profile.kind==='custom'?'targetLocal':r.kind==='absolute'?'targetAbsolute':'targetWorking');
+    if(r.stats){
+      $('meanValue').textContent=pressure(r.stats.mean,false);$('meanUnit').textContent=state.pressure;
+      $('meanConversion').textContent=['bar','MPa'].filter(x=>x!==state.pressure).map(unit=>number(SWP.fromMPa(r.stats.mean,unit),unit==='MPa'?2:1)+' '+unit).join(' · ');
+      $('deltaValue').textContent=r.delta===null?'—':pressure(Math.abs(r.delta));$('deltaLabel').textContent=t(r.delta<0?'aboveLabel':'deltaLabel');
+      $('stats').textContent=[t('averageOf',{n:r.stats.n}),t('range')+': '+pressure(r.stats.min)+' '+(state.lang==='en'?'to':'a')+' '+pressure(r.stats.max),...(r.stats.sd===null?[]:[t('sampleSD')+': '+pressure(r.stats.sd)]),...(r.vpd===null?[]:[t('vpdLabel')+': '+number(r.vpd,2)+' kPa'])].join(' · ');
+      setStatus(r.status);$('export').disabled=false;$('resultDetails').hidden=false;
+      if(r.stats.n<5)addNote('limitedSamples',{n:r.stats.n});
+      if(r.stats.max-r.stats.min>.5)addNote('spreadNote');
+      const reached=r.individual.filter(x=>x.reached).length;
+      if(reached&&r.status==='wait')addNote('individualNote',{n:reached,total:r.stats.n});
+      if(r.kind!=='absoluteRange'&&r.target!==null&&Math.abs(r.stats.mean-r.target)<=.05)addNote('nearNote');
+      if(state.crop!=='pistachio'&&r.stats.mean<=(state.crop==='walnut'?-1.2:state.crop==='grape'?-1.4:state.crop==='almond'?-2:-3))addNote('highStress');
+    }
+    if(r.crop.proxy)addNote('proxyQuality');
+    if(r.inDomain===false){addNote('extrapolationQuality');addNote(r.crop.domain==='olive'?'domainOlive':r.crop.domain==='grape'?'domainGrape':'domainTable');}
+    if(r.profile.study)addNote('studyQuality');
+    if(state.isDemo)addNote('demoQuality');
+    const urgent=state.isDemo?'exampleAlert':r.inDomain===false?'rangeAlert':r.crop.proxy?'proxyAlert':r.stats&&r.stats.max-r.stats.min>.5?'variableAlert':null;
+    $('keyAlert').hidden=!urgent;$('keyAlert').textContent=urgent?t(urgent):'';
+    if($('qualityNotes').children.length)$('resultDetails').hidden=false;
+    renderStressBadge(r);
+  }catch(e){const key=e.message==='target'?'targetError':e.message==='reading'?'readingError':e.message==='temperature'?'temperatureError':e.message==='humidity'?'humidityError':'targetError';$('validation').textContent=t(key);$('validation').hidden=false;setStatus('error');current=null;$('export').disabled=true;}
+}
+function switchPressure(unit){
+  if(!(unit in SWP.factors))return;
+  if(state.rows.some(r=>r.bad)||state.customBad){$('pressureUnit').value=state.pressure;toast(t('readingError'));return;}
+  state.pressure=unit;
+  state.rows.forEach(r=>{if(r.mpa!==null)r.raw=editNumber(SWP.fromMPa(r.mpa,unit));});
+  if(state.customMPa!==null){state.customRaw=editNumber(SWP.fromMPa(state.customMPa,unit));$('customValue').value=state.customRaw;}
+  populateProfiles();$('readingUnitLabel').textContent=t('readingLabel',{unit});renderRows();renderContext();$('batch').value='';$('batchError').hidden=true;updateResult();
+}
+function switchTemperature(unit){
+  if(state.tempBad){toast(t('temperatureError'));return;}
+  state.temperature=unit;if(state.tempC!==null)$('temperature').value=editNumber(SWP.fromC(state.tempC,unit),2);
+  $('temperature').placeholder=unit==='F'?'85':'29.4';$('temperatureLabel').textContent=t('tempLabel',{unit});$('temperatureUnit').value=unit;
+  updateResult();
+}
+function csvCell(value){let s=String(value??'');if(/^[=+@\t\r]/.test(s)||(/^-/.test(s)&&!/^-[\d.]+$/.test(s)))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+function exportCSV(){
+  if(!current?.stats)return;
+  const r=current, rows=[['TreeVineCue Irrigation Calculator','1.3'],['Generated',new Date().toISOString()],['Language',state.lang],['Block',$('block').value],['Crop',t(state.crop)],['Growth_stage',t(SWP.stageFor(state.crop,state.stage).label)],['Target_setting',state.targetMode],['Profile',profileLabel(r.profile)],['Guide',t('guideExport')],['Pressure_display_unit',state.pressure],['Temperature_C',state.tempC],['Relative_humidity_percent',state.rh],['VPD_kPa',r.vpd],['Mean_SWP_MPa',r.stats.mean],['Sample_SD_MPa',r.stats.sd??''],['Baseline_SWP_MPa',r.baseline],['Reference_type',r.crop.referenceRange?'well_watered_range':'weather_baseline'],['Reference_range_wet_MPa',r.crop.referenceRange?Math.max(...r.crop.referenceRange):''],['Reference_range_dry_MPa',r.crop.referenceRange?Math.min(...r.crop.referenceRange):''],['Borrowed_baseline',r.crop.proxy],['Baseline_within_reference_weather',r.inDomain],['Trigger_type',r.profile.kind==='reference'?'historical_reference_only':r.kind],['Trigger_MPa',r.kind==='absoluteRange'?'':r.target??''],['Stage_range_wet_MPa',r.kind==='absoluteRange'?Math.max(...r.profile.range):''],['Stage_range_dry_MPa',r.kind==='absoluteRange'?Math.min(...r.profile.range):''],['Stage_range_comparison',r.rangeRelation??''],['Stage_ETc_fraction',SWP.profileFor(state.crop,SWP.stageFor(state.crop,state.stage).profileId).etc??''],['Baseline_minus_mean_MPa',r.delta],['Recommendation_code',r.status],['Recommendation',$('statusTitle').textContent],['Recommendation_details',$('statusText').textContent],['Study_scope_confirmed',$('scopeConfirmed').checked],['Example_data',state.isDemo],['Threshold_reference',r.profile.source==='custom'?'User-selected local target':REFERENCES[r.profile.source]?.[state.lang]||''],['Threshold_source',r.profile.source==='custom'?'':REFERENCES[r.profile.source]?.url||''],['Baseline_source',REFERENCES[r.crop.source].url],[],['Reading','Tree_or_vine_ID','SWP_'+state.pressure,'SWP_MPa','Baseline_minus_reading_MPa',r.kind==='absoluteRange'?'Drier_than_stage_range':'At_or_drier_than_trigger']];
+  state.rows.filter(x=>x.raw!==''||x.bad).forEach((x,i)=>{const o=r.individual[i];rows.push([i+1,x.label||String(i+1),SWP.fromMPa(o.value,state.pressure),o.value,o.delta,o.reached===null?'':o.reached]);});
+  const blob=new Blob(['\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='treevinecue-irrigation-session-'+new Date().toISOString().slice(0,10)+'.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);toast(t('exported'));
+}
+$('crop').addEventListener('change',()=>{state.crop=$('crop').value;markEdited();chooseStage(SWP.stagesFor(state.crop)[0].id);});
+$('growthStage').addEventListener('change',()=>{markEdited();chooseStage($('growthStage').value);});
+$('profile').addEventListener('change',()=>{state.targetMode=$('profile').value;state.profile=SWP.profileForStage(state.crop,state.stage,state.targetMode).id;state.customMPa=null;state.customRaw='';state.customBad=false;$('customValue').value='';$('scopeConfirmed').checked=false;markEdited();renderContext();updateResult();});
+$('temperature').addEventListener('input',e=>{state.tempBad=e.target.validity.badInput;state.tempC=e.target.value===''?null:SWP.toC(Number(e.target.value),state.temperature);markEdited();updateResult();});
+$('humidity').addEventListener('input',e=>{state.rhBad=e.target.validity.badInput;state.rh=e.target.value===''?null:Number(e.target.value);markEdited();updateResult();});
+$('customValue').addEventListener('input',e=>{state.customRaw=e.target.value;state.customBad=e.target.validity.badInput;state.customMPa=e.target.value===''?null:SWP.toMPa(Number(e.target.value),state.pressure);markEdited();updateResult();});
+$('customKind').addEventListener('change',()=>{state.customMPa=null;state.customRaw='';state.customBad=false;$('customValue').value='';markEdited();renderContext();updateResult();});
+$('scopeConfirmed').addEventListener('change',()=>{markEdited();updateResult();});
+$('language').addEventListener('click',()=>{state.lang=state.lang==='en'?'es':'en';$('batchError').hidden=true;renderLanguage();});
+$('temperatureUnit').addEventListener('change',()=>switchTemperature($('temperatureUnit').value));
+$('pressureUnit').addEventListener('change',()=>switchPressure($('pressureUnit').value));
+$('addReading').addEventListener('click',()=>{const r=makeRow();state.rows.push(r);renderRows(r.id);updateResult();});
+$('addFive').addEventListener('click',()=>{const start=state.rows.length;for(let i=0;i<5;i++)state.rows.push(makeRow());renderRows(state.rows[start].id);updateResult();});
+$('importBatch').addEventListener('click',()=>{
+  $('batchError').hidden=true;
+  try{const values=SWP.parseBatch($('batch').value);if(!values.length){$('batchError').textContent=t('emptyBatch');$('batchError').hidden=false;return;}SWP.normalize(values,state.pressure);state.rows=state.rows.filter(x=>x.raw!==''||x.bad);state.rows.push(...values.map(x=>makeRow(x)));$('batch').value='';markEdited();renderRows();updateResult();toast(t('added',{n:values.length}));}
+  catch{$('batchError').textContent=t('batchError');$('batchError').hidden=false;}
+});
+$('demo').addEventListener('click',()=>{
+  state.crop='almond';state.stage='almond-growth';state.targetMode='published';state.profile='almond-growth';state.tempC=SWP.toC(85,'F');state.rh=35;state.tempBad=false;state.rhBad=false;state.customMPa=null;state.customRaw='';state.customBad=false;$('customValue').value='';$('scopeConfirmed').checked=false;
+  state.rows=[9.8,10.2,10.8,9.9,10.3].map((v,i)=>makeRow(SWP.fromMPa(v/10,state.pressure),'A'+String(i+1).padStart(2,'0')));
+  $('temperature').value=editNumber(SWP.fromC(state.tempC,state.temperature),2);$('humidity').value='35';$('block').value=state.lang==='en'?'Illustrative almond block':'Bloque ilustrativo de almendro';$('batch').value='';$('batchError').hidden=true;state.isDemo=true;populateCrop();populateStages();populateProfiles();renderContext();renderRows();updateResult();toast(t('demoLoaded'));
+});
+$('clear').addEventListener('click',()=>{
+  state.rows=Array.from({length:5},()=>makeRow());state.tempC=null;state.rh=null;state.tempBad=false;state.rhBad=false;state.customMPa=null;state.customRaw='';state.customBad=false;state.isDemo=false;['temperature','humidity','block','customValue','batch'].forEach(id=>$(id).value='');$('scopeConfirmed').checked=false;$('batchError').hidden=true;markEdited();renderRows();updateResult();toast(t('cleared'));
+});
+$('sourcesNav').addEventListener('click',()=>$('evidence').open=true);
+$('export').addEventListener('click',exportCSV);
+$('print').addEventListener('click',()=>{$('printMeta').textContent=t('printed')+': '+new Date().toLocaleString(state.lang==='es'?'es-US':'en-US')+($('block').value?' · '+$('block').value:'');window.print();});
+state.rows=Array.from({length:5},()=>makeRow());renderLanguage();$('startupNotice').hidden=true;
+})();
+</script>
+</body>
+</html>
